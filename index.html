@@ -569,14 +569,14 @@
                     </svg>
                   </a>
                   <a
-                    class="quick-social-link quick-social-link--kick"
+                    class="quick-social-link quick-social-link--kick is-kick-offline"
                     id="kick-quick-link"
                     data-quick-id="kick"
-                    href="https://kick.com/bodrealyt"
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    role="button"
+                    tabindex="0"
+                    aria-disabled="true"
                     aria-label="Kick"
-                    title="Kick — بث مباشر"
+                    title="Kick — البث أوفلاين حاليًا"
                   >
                     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                       <rect x="4" y="2" width="5" height="20" />
@@ -748,13 +748,13 @@
           </article>
 
           <!-- 02. KICK LIVE BROADCAST ROUTE -->
-          <article class="specular-card card-kick" id="kick-route-card" data-route-id="kick">
+          <article class="specular-card card-kick is-kick-offline" id="kick-route-card" data-route-id="kick">
             <div class="hero-meta-rail">
               <span class="route-code ltr-inline">RT-02 // KICK STREAM</span>
               <div class="feature-meta-right">
                 <span class="feature-date-pill" id="kick-category-pill" hidden></span>
                 <span class="kick-viewers-chip" id="kick-viewers-pill" hidden></span>
-                <span class="feature-status-tag" id="kick-status-tag">البث المباشر</span>
+                <span class="feature-status-tag is-kick-offline" id="kick-status-tag">أوفلاين حاليًا</span>
               </div>
             </div>
 
@@ -808,18 +808,19 @@
               </div>
 
               <div class="feature-actions">
-                <a
-                  class="route-cta"
+                <button
+                  type="button"
+                  class="route-cta route-cta--offline"
                   id="kick-primary-cta"
-                  href="https://kick.com/bodrealyt"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  disabled
+                  aria-disabled="true"
                 >
-                  <span data-route-cta>دخول البث</span>
+                  <span data-route-cta>البث أوفلاين حاليًا</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
-                    <path d="M17 17 7 7M7 16V7h9" />
+                    <circle cx="12" cy="12" r="9" />
+                    <line x1="9" y1="9" x2="15" y2="15" />
                   </svg>
-                </a>
+                </button>
               </div>
             </div>
           </article>

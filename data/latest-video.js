@@ -1,3 +1,6 @@
+/**
+ * ملف بيانات آخر فيديو على يوتيوب (يتحدث تلقائيًا عبر GitHub Actions عند النشر)
+ */
 window.BOD_LATEST_VIDEO = {
   "videoId": "xAZAP-p03uc",
   "title": "تحدي الايرون !",

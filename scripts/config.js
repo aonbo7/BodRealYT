@@ -38,10 +38,11 @@ window.BOD_SITE_CONFIG = {
       title: "Kick",
       subtitle: "بثوث مباشرة وألعاب وسوالف مع الشات",
       handle: "bodrealyt",
-      cta: "دخول البث",
+      cta: "ادخل البث الآن",
+      offlineCta: "البث أوفلاين حاليًا",
       url: "https://kick.com/bodrealyt",
       status: "active",
-      bodQuip: "هنا بثوث Kick المباشرة! لما تشتغل الإشارة الخضراء يعني حنا لايف الآن 🟢🔥",
+      bodQuip: "هنا بثوث Kick المباشرة! لما تشتغل الإشارة الخضراء يتفعّل زر الدخول 🟢🔥",
     },
     tiktok: {
       id: "tiktok",

@@ -2163,8 +2163,12 @@ body.is-blackout-mode .lamp-glow {
   border-color: rgba(83, 252, 24, 0.28);
 }
 
+.card-kick.is-kick-offline {
+  border-color: var(--border-subtle);
+}
+
 @media (hover: hover) and (pointer: fine) {
-  .card-kick:hover {
+  .card-kick.is-kick-live:hover {
     border-color: var(--accent-kick);
   }
 }
@@ -2254,9 +2258,34 @@ body.is-blackout-mode .lamp-glow {
   color: var(--accent-kick);
 }
 
+.feature-status-tag.is-kick-offline {
+  color: var(--text-muted);
+}
+
 .route-cta--kick {
   background: var(--accent-kick);
   color: #041202;
+}
+
+.route-cta--offline,
+.route-cta--offline:hover {
+  background: var(--bg-inset);
+  border: 1px dashed rgba(154, 184, 212, 0.28);
+  color: var(--text-muted);
+  cursor: not-allowed;
+  opacity: 0.8;
+  transform: none;
+  filter: none;
+}
+
+.quick-social-link.is-kick-offline,
+.quick-social-link.is-kick-offline:hover {
+  opacity: 0.52;
+  cursor: not-allowed;
+  border-color: var(--border-subtle);
+  color: var(--text-muted);
+  background: rgba(7, 16, 26, 0.72);
+  transform: none;
 }
 
 /* 03. TIKTOK KINETIC REEL CARD */

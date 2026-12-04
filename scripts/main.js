@@ -240,7 +240,81 @@
     }
   }
 
-  function applyStreamStatus(profile) {
+  function updateKickControls(isAvailable, channelUrl, kickRoute) {
+    const existing = document.getElementById("kick-primary-cta");
+    if (existing) {
+      const targetTag = isAvailable ? "A" : "BUTTON";
+      let ctaBtn = existing;
+
+      if (existing.tagName !== targetTag) {
+        const replacement = document.createElement(isAvailable ? "a" : "button");
+        replacement.id = "kick-primary-cta";
+        existing.replaceWith(replacement);
+        ctaBtn = replacement;
+      }
+
+      if (isAvailable) {
+        ctaBtn.className = "route-cta route-cta--kick";
+        ctaBtn.removeAttribute("type");
+        ctaBtn.removeAttribute("disabled");
+        ctaBtn.removeAttribute("aria-disabled");
+        ctaBtn.setAttribute("href", channelUrl);
+        ctaBtn.setAttribute("target", "_blank");
+        ctaBtn.setAttribute("rel", "noopener noreferrer");
+        ctaBtn.innerHTML = "";
+        const label = document.createElement("span");
+        label.setAttribute("data-route-cta", "");
+        label.textContent = (kickRoute && kickRoute.cta) || "ادخل البث الآن";
+        ctaBtn.appendChild(label);
+        ctaBtn.insertAdjacentHTML(
+          "beforeend",
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M17 17 7 7M7 16V7h9" /></svg>'
+        );
+      } else {
+        ctaBtn.className = "route-cta route-cta--offline";
+        ctaBtn.setAttribute("type", "button");
+        ctaBtn.setAttribute("disabled", "");
+        ctaBtn.setAttribute("aria-disabled", "true");
+        ctaBtn.removeAttribute("href");
+        ctaBtn.removeAttribute("target");
+        ctaBtn.removeAttribute("rel");
+        ctaBtn.innerHTML = "";
+        const label = document.createElement("span");
+        label.setAttribute("data-route-cta", "");
+        label.textContent = (kickRoute && kickRoute.offlineCta) || "البث أوفلاين حاليًا";
+        ctaBtn.appendChild(label);
+        ctaBtn.insertAdjacentHTML(
+          "beforeend",
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9" /><line x1="9" y1="9" x2="15" y2="15" /></svg>'
+        );
+      }
+    }
+
+    const quickLink = document.getElementById("kick-quick-link");
+    if (quickLink) {
+      quickLink.classList.toggle("is-kick-live", isAvailable);
+      quickLink.classList.toggle("is-kick-offline", !isAvailable);
+      if (isAvailable) {
+        quickLink.setAttribute("href", channelUrl);
+        quickLink.setAttribute("target", "_blank");
+        quickLink.setAttribute("rel", "noopener noreferrer");
+        quickLink.removeAttribute("role");
+        quickLink.removeAttribute("tabindex");
+        quickLink.removeAttribute("aria-disabled");
+        quickLink.title = "Kick — بث مباشر الآن! ادخل البث";
+      } else {
+        quickLink.removeAttribute("href");
+        quickLink.removeAttribute("target");
+        quickLink.removeAttribute("rel");
+        quickLink.setAttribute("role", "button");
+        quickLink.setAttribute("tabindex", "0");
+        quickLink.setAttribute("aria-disabled", "true");
+        quickLink.title = "Kick — البث أوفلاين حاليًا";
+      }
+    }
+  }
+
+  function applyStreamStatus(profile, kickRoute) {
     const isLive = profile.streamStatus === "live";
     const hudDot = document.getElementById("hud-status-dot");
 
@@ -255,17 +329,19 @@
       text: isLive ? "بث مباشر الآن!" : (profile.streamStatusText || "في انتظار البث القادم"),
       viewerCount: 0,
     });
+    updateKickControls(isLive, profile.streamUrl || "https://kick.com/bodrealyt", kickRoute);
   }
 
   function applyKickLiveStatus(state, profile, kickRoute) {
     if (!state) return;
     const isKickLive = Boolean(state.isLive);
-    const manualLive = profile && profile.streamStatus === "live";
+    const manualLive = Boolean(profile && profile.streamStatus === "live");
+    const isAvailable = isKickLive || manualLive;
     const hudDot = document.getElementById("hud-status-dot");
 
     if (hudDot) {
       hudDot.classList.toggle("is-kick-live", isKickLive);
-      hudDot.classList.toggle("is-live", isKickLive || manualLive);
+      hudDot.classList.toggle("is-live", isAvailable);
     }
 
     if (isKickLive) {
@@ -297,13 +373,12 @@
     const statusTag = document.getElementById("kick-status-tag");
     const liveChip = document.getElementById("kick-live-chip");
     const descEl = document.getElementById("kick-route-desc");
-    const ctaBtn = document.getElementById("kick-primary-cta");
-    const ctaLabel = ctaBtn ? ctaBtn.querySelector("[data-route-cta]") : null;
-    const quickLink = document.getElementById("kick-quick-link");
     const channelUrl = state.channelUrl || (kickRoute && kickRoute.url) || "https://kick.com/bodrealyt";
 
-    if (card) card.classList.toggle("is-kick-live", isKickLive);
-    if (quickLink) quickLink.classList.toggle("is-kick-live", isKickLive);
+    if (card) {
+      card.classList.toggle("is-kick-live", isAvailable);
+      card.classList.toggle("is-kick-offline", !isAvailable);
+    }
 
     if (previewLink) {
       previewLink.hidden = !isKickLive;
@@ -348,38 +423,33 @@
     }
 
     if (statusTag) {
-      statusTag.classList.toggle("is-kick-live", isKickLive);
-      if (isKickLive) {
+      statusTag.classList.toggle("is-kick-live", isAvailable);
+      statusTag.classList.toggle("is-kick-offline", !isAvailable);
+      if (isAvailable) {
         statusTag.textContent = "LIVE الآن";
-      } else if (state.source === "api") {
-        statusTag.textContent = "أوفلاين حاليًا";
       } else {
-        statusTag.textContent = "البث المباشر";
+        statusTag.textContent = "أوفلاين حاليًا";
       }
     }
 
     if (liveChip) {
-      liveChip.hidden = !isKickLive;
-      liveChip.style.borderColor = isKickLive ? "rgba(83, 252, 24, 0.65)" : "";
-      liveChip.style.color = isKickLive ? "var(--accent-kick)" : "";
-      liveChip.style.background = isKickLive ? "var(--accent-kick-soft)" : "";
+      liveChip.hidden = !isAvailable;
+      liveChip.style.borderColor = isAvailable ? "rgba(83, 252, 24, 0.65)" : "";
+      liveChip.style.color = isAvailable ? "var(--accent-kick)" : "";
+      liveChip.style.background = isAvailable ? "var(--accent-kick-soft)" : "";
     }
 
     if (descEl) {
       if (isKickLive && state.title) {
         descEl.textContent = state.title;
+      } else if (!isAvailable) {
+        descEl.textContent = "البث متوقف حاليًا — أول ما يبدأ البث المباشر يتفعّل زر الدخول";
       } else {
         descEl.textContent = (kickRoute && kickRoute.subtitle) || "بثوث مباشرة وألعاب وسوالف مع الشات";
       }
     }
 
-    if (ctaBtn) {
-      ctaBtn.setAttribute("href", channelUrl);
-      ctaBtn.classList.toggle("route-cta--kick", isKickLive);
-    }
-    if (ctaLabel) {
-      ctaLabel.textContent = isKickLive ? "شاهد البث الآن" : ((kickRoute && kickRoute.cta) || "دخول البث");
-    }
+    updateKickControls(isAvailable, channelUrl, kickRoute);
   }
 
   function activateDiscordRoute(discord) {
@@ -450,7 +520,7 @@
     setText("station-code", profile.stationCode);
     setText("showcase-handle-text", profile.handle || "@BodRealYT");
 
-    applyStreamStatus(profile);
+    applyStreamStatus(profile, routes.kick);
 
     Object.keys(routes).forEach((key) => {
       const route = routes[key];
@@ -465,14 +535,14 @@
       if (titleEl) titleEl.textContent = route.title;
       if (subEl && route.id !== "discord") subEl.textContent = route.subtitle;
       if (handleEl) handleEl.textContent = route.handle;
-      if (ctaEl) ctaEl.textContent = route.cta;
+      if (ctaEl && route.id !== "kick") ctaEl.textContent = route.cta;
 
       if (route.status === "active" && route.url && card.tagName === "A") {
         card.setAttribute("href", route.url);
       }
 
       const quickLink = document.querySelector('[data-quick-id="' + route.id + '"]');
-      if (quickLink && route.url) {
+      if (quickLink && route.url && route.id !== "kick") {
         quickLink.setAttribute("href", route.url);
       }
     });
@@ -1012,6 +1082,23 @@
     startStationClock(clockEl, periodEl, mascot);
 
     // Live Kick broadcast detection & status sync (https://kick.com/bodrealyt)
+    const kickQuickLink = document.getElementById("kick-quick-link");
+    if (kickQuickLink) {
+      const notifyKickOffline = (e) => {
+        if (kickQuickLink.getAttribute("aria-disabled") !== "true") return;
+        e.preventDefault();
+        audio.playClickConfirm();
+        showToast(toastEl, "البث على Kick أوفلاين حاليًا ⏳");
+        mascot.speak("البث الحين أوفلاين… أول ما يشتغل البث المباشر يتفعّل زر الدخول! 🟢", 2600);
+      };
+      kickQuickLink.addEventListener("click", notifyKickOffline);
+      kickQuickLink.addEventListener("keydown", (e) => {
+        if ((e.key === "Enter" || e.key === " ") && kickQuickLink.getAttribute("aria-disabled") === "true") {
+          notifyKickOffline(e);
+        }
+      });
+    }
+
     if (global.BodKick) {
       let announcedLiveToast = false;
       const kickMonitor = global.BodKick.createKickMonitor({
