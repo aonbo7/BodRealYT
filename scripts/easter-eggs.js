@@ -49,6 +49,7 @@
     { id: "secret_weather", title: "🌦️ سيد الطقس", clue: "جرّب كل أوضاع الطقس (مطر + عاصفة + هادئ)", action: "custom" },
     { id: "secret_dj", title: "🎧 مهندس الصوت", clue: "شغّل الصوت وارفع السلايدر إلى 100%", action: "custom" },
     { id: "yt_fan", title: "📺 مشجع BOD YT", clue: "اكتب yt أو sub أو يوتيوب", words: ["yt", "sub", "subscribe", "يوتيوب"], move: { name: "wave", face: "love", prop: "heart", badge: "SUB ★", burst: true, speech: "شكرًا لدعمك لقناة BOD YT! القادم أقوى بإذن الله 📺❤️", sfx: "fanfare" } },
+    { id: "kick_live", title: "🟢 بث كيك المباشر", clue: "اكتب kick أو stream أو كيك", words: ["kick", "stream", "كيك"], move: { name: "wave", face: "hyped", prop: "sparks", badge: "KICK 🟢", burst: true, speech: "الكل على kick.com/bodrealyt! إذا اشتغلت الإشارة الخضراء حياك البث 🟢🔥", sfx: "power" } },
     { id: "hello", title: "❤️ ترحيب خاص", clue: "اكتب hello أو salam أو هلا أو سلام", words: ["hello", "salam", "hola", "هلا", "سلام"], move: { name: "squash", face: "love", prop: "heart", badge: "❤️ هلا!", burst: true, speech: "يا ألف هلا وغلا! أسعدتني زيارتك للمحطة والله ❤️✨", sfx: "spark" } },
   ];
 

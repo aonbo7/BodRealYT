@@ -12,12 +12,13 @@
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://aonbo7.github.io/BodRealYT/" />
     <meta property="og:title" content="Bod Real | بود ريل — JUST FOR FUN" />
     <meta
       property="og:description"
       content="عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا"
     />
-    <meta property="og:image" content="./assets/banner-strip.jpg" />
+    <meta property="og:image" content="https://aonbo7.github.io/BodRealYT/assets/banner-strip.jpg" />
     <meta property="og:image:alt" content="Bod Real — JUST FOR FUN" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Bod Real | بود ريل" />
@@ -25,7 +26,7 @@
       name="twitter:description"
       content="عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا"
     />
-    <meta name="twitter:image" content="./assets/banner-strip.jpg" />
+    <meta name="twitter:image" content="https://aonbo7.github.io/BodRealYT/assets/banner-strip.jpg" />
 
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
     <link rel="preload" as="image" href="./assets/bod-idle.png" />
@@ -61,9 +62,9 @@
       <div class="scene-photo" id="scene-photo"></div>
       <div class="signal-beacon"></div>
       <div class="lamp-glow"></div>
+      <div class="road-headlight-sweep"></div>
       <div class="scene-scrim"></div>
     </div>
-    <div class="road-headlight-sweep" aria-hidden="true"></div>
     <div class="bus-lane" aria-hidden="true">
       <div class="midnight-bus" id="midnight-bus">
         <div class="bus-beam"></div>
@@ -537,6 +538,25 @@
                     </svg>
                   </a>
                   <a
+                    class="quick-social-link quick-social-link--kick"
+                    id="kick-quick-link"
+                    data-quick-id="kick"
+                    href="https://kick.com/bodrealyt"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Kick"
+                    title="Kick — بث مباشر"
+                  >
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="4" y="2" width="5" height="20" />
+                      <rect x="9" y="9" width="4" height="6" />
+                      <rect x="12" y="6" width="4" height="4" />
+                      <rect x="15" y="2" width="5" height="6" />
+                      <rect x="12" y="14" width="4" height="4" />
+                      <rect x="15" y="16" width="5" height="6" />
+                    </svg>
+                  </a>
+                  <a
                     class="quick-social-link"
                     data-quick-id="tiktok"
                     href="https://www.tiktok.com/@BodRealYT"
@@ -596,7 +616,7 @@
           <div class="showcase-header">
             <div class="showcase-title-group">
               <h2 class="showcase-title">وجهات المحطة الرسمية</h2>
-              <span class="showcase-count ltr-inline">05 ROUTES</span>
+              <span class="showcase-count ltr-inline">06 ROUTES</span>
             </div>
             <button
               type="button"
@@ -695,7 +715,81 @@
             </div>
           </article>
 
-          <!-- 02. TIKTOK KINETIC REEL CARD -->
+          <!-- 02. KICK LIVE BROADCAST ROUTE -->
+          <article class="specular-card card-kick" id="kick-route-card" data-route-id="kick">
+            <div class="hero-meta-rail">
+              <span class="route-code ltr-inline">RT-02 // KICK STREAM</span>
+              <div class="feature-meta-right">
+                <span class="feature-date-pill" id="kick-category-pill" hidden></span>
+                <span class="kick-viewers-chip" id="kick-viewers-pill" hidden></span>
+                <span class="feature-status-tag" id="kick-status-tag">البث المباشر</span>
+              </div>
+            </div>
+
+            <a
+              class="kick-live-preview"
+              id="kick-live-preview"
+              href="https://kick.com/bodrealyt"
+              target="_blank"
+              rel="noopener noreferrer"
+              hidden
+            >
+              <img
+                id="kick-live-img"
+                src="./assets/banner-strip.jpg"
+                alt="بث بود المباشر على Kick"
+              />
+              <div class="kick-live-overlay">
+                <span class="kick-live-pill">
+                  <span class="kick-live-pill-dot" aria-hidden="true"></span>
+                  <span>LIVE ON KICK</span>
+                </span>
+                <span class="kick-viewers-chip" id="kick-overlay-viewers" hidden></span>
+              </div>
+            </a>
+
+            <div class="feature-body">
+              <div class="route-main-info">
+                <div class="platform-icon-box platform-icon-box--kick" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <rect x="4" y="2" width="5" height="20" />
+                    <rect x="9" y="9" width="4" height="6" />
+                    <rect x="12" y="6" width="4" height="4" />
+                    <rect x="15" y="2" width="5" height="6" />
+                    <rect x="12" y="14" width="4" height="4" />
+                    <rect x="15" y="16" width="5" height="6" />
+                  </svg>
+                </div>
+                <div class="route-copy">
+                  <div class="route-title-row">
+                    <h3 class="route-title ltr-inline" id="kick-route-title" data-route-title>Kick</h3>
+                    <span class="route-tag-chip ltr-inline" data-route-handle>bodrealyt</span>
+                    <span class="route-tag-chip ltr-inline" id="kick-live-chip" hidden>LIVE</span>
+                  </div>
+                  <p class="route-desc" id="kick-route-desc" data-route-subtitle>
+                    بثوث مباشرة وألعاب وسوالف مع الشات
+                  </p>
+                </div>
+              </div>
+
+              <div class="feature-actions">
+                <a
+                  class="route-cta"
+                  id="kick-primary-cta"
+                  href="https://kick.com/bodrealyt"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <span data-route-cta>دخول البث</span>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                    <path d="M17 17 7 7M7 16V7h9" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- 03. TIKTOK KINETIC REEL CARD -->
           <a
             class="specular-card card-tiktok"
             data-route-id="tiktok"
@@ -742,7 +836,7 @@
               rel="noopener noreferrer"
             >
               <div class="twin-top">
-                <span class="ltr-inline">RT-03 // STORIES</span>
+                <span class="ltr-inline">RT-04 // STORIES</span>
                 <span>يوميات</span>
               </div>
               <div class="twin-body">
@@ -773,7 +867,7 @@
               rel="noopener noreferrer"
             >
               <div class="twin-top">
-                <span class="ltr-inline">RT-04 // UPDATES</span>
+                <span class="ltr-inline">RT-05 // UPDATES</span>
                 <span>تحديثات</span>
               </div>
               <div class="twin-body">
@@ -872,6 +966,7 @@
           <div class="qr-target-tabs" id="qr-target-tabs" role="tablist" aria-label="اختر رابط الباركود">
             <button type="button" class="qr-target-btn is-active" data-qr-target="page">المحطة</button>
             <button type="button" class="qr-target-btn ltr-inline" data-qr-target="youtube">YouTube</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="kick">Kick</button>
             <button type="button" class="qr-target-btn ltr-inline" data-qr-target="tiktok">TikTok</button>
             <button type="button" class="qr-target-btn ltr-inline" data-qr-target="instagram">Instagram</button>
             <button type="button" class="qr-target-btn ltr-inline" data-qr-target="x">X</button>
@@ -999,7 +1094,7 @@
 
           <div class="secret-tab-panel" id="secret-tab-panel">
             <div class="secret-progress-bar">
-              <span id="secret-progress-label">المكتشف: 0 من 34</span>
+              <span id="secret-progress-label">المكتشف: 0 من 35</span>
               <span class="ltr-inline" id="secret-lines-stat">LINES: 0</span>
               <span class="ltr-inline" id="secret-clicks-stat">BOD TAPS: 0</span>
             </div>
@@ -1053,12 +1148,14 @@
     <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
 
     <script src="./data/latest-video.js" defer></script>
+    <script src="./data/kick-status.js" defer></script>
     <script src="./data/mascot-lines.js" defer></script>
     <script src="./scripts/config.js" defer></script>
     <script src="./scripts/audio.js" defer></script>
     <script src="./scripts/atmosphere.js" defer></script>
     <script src="./scripts/mascot.js" defer></script>
     <script src="./scripts/qr.js" defer></script>
+    <script src="./scripts/kick.js" defer></script>
     <script src="./scripts/easter-eggs.js" defer></script>
     <script src="./scripts/achievements.js" defer></script>
     <script src="./scripts/main.js" defer></script>

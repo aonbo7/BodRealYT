@@ -112,8 +112,20 @@
     let hoverNoticedOnce = false;
     let isChargedReady = false;
     let suppressNextClick = false;
+    let kickLiveInfo = null;
 
     function pickInteractiveLine() {
+      if (kickLiveInfo && kickLiveInfo.isLive && Math.random() < 0.28) {
+        const liveQuips = [
+          "البث شغّال الحين على Kick!! حيّاك الشات نلعب ونسولف 🟢🔥",
+          "لا يفوتك البث المباشر على kick.com/bodrealyt الحين!" + (kickLiveInfo.title ? " (" + kickLiveInfo.title + ")" : ""),
+          kickLiveInfo.viewers > 0
+            ? "في " + kickLiveInfo.viewers + " مشاهد في بث Kick الحين — انضم معنا! 🎮🟢"
+            : "الستريم مولّع على Kick! تعال خلنا نكمل السهرة هناك ⚡",
+        ];
+        return liveQuips[Math.floor(Math.random() * liveQuips.length)];
+      }
+
       if (linesBank && linesBank.context && Math.random() < 0.18) {
         const wMode = typeof getWeatherMode === "function" ? getWeatherMode() : "rain";
         const pKey = getTimePeriodKey();
@@ -215,8 +227,7 @@
       if (!gazePupilsEl || reducedMotion.matches) return;
       const cx = Math.max(-4, Math.min(4, gx));
       const cy = Math.max(-4, Math.min(4, gy));
-      gazePupilsEl.style.setProperty("--gaze-x", cx.toFixed(1) + "px");
-      gazePupilsEl.style.setProperty("--gaze-y", cy.toFixed(1) + "px");
+      gazePupilsEl.setAttribute("transform", "translate(" + cx.toFixed(1) + " " + cy.toFixed(1) + ")");
     }
 
     function triggerBlinkNow(doubleBlink) {
@@ -263,7 +274,7 @@
     function playAnimClass(className, durationMs) {
       if (!triggerEl || reducedMotion.matches) return;
       window.clearTimeout(animClearTimer);
-      triggerEl.classList.remove.apply(triggerEl.classList, ALL_ANIM_CLASSES);
+      ALL_ANIM_CLASSES.forEach((cls) => triggerEl.classList.remove(cls));
       void triggerEl.offsetWidth;
       triggerEl.classList.add(className);
       animClearTimer = window.setTimeout(() => {
@@ -311,7 +322,11 @@
       isMouthOpen = false;
       if (spriteStackEl) spriteStackEl.classList.remove("is-talking-bob");
       if (speechBoxEl) speechBoxEl.classList.remove("is-speaking");
-      if (speechStateEl) speechStateEl.textContent = vipUnlocked ? "VIP ★" : "STANDBY";
+      if (speechStateEl) {
+        speechStateEl.textContent = kickLiveInfo && kickLiveInfo.isLive
+          ? "LIVE • KICK"
+          : (vipUnlocked ? "VIP ★" : "STANDBY");
+      }
       renderFrame();
     }
 
@@ -514,20 +529,33 @@
     if (triggerEl) {
       triggerEl.addEventListener("click", hopAndQuip);
       triggerEl.addEventListener("dblclick", handleDoubleClick);
-      triggerEl.addEventListener("pointerdown", startHoldCharge);
-      triggerEl.addEventListener("pointerup", releaseHoldCharge);
-      triggerEl.addEventListener("pointercancel", () => {
-        window.clearTimeout(chargeHoldTimer);
-        isChargedReady = false;
-        triggerEl.classList.remove("is-charging");
-        setExpression("neutral");
-        setProp(persistentProp);
-      });
-      triggerEl.addEventListener("pointerleave", () => {
-        window.clearTimeout(chargeHoldTimer);
-        window.clearTimeout(hoverDwellTimer);
-        if (isChargedReady) releaseHoldCharge();
-      });
+      triggerEl.addEventListener("contextmenu", (e) => e.preventDefault());
+      if (window.PointerEvent) {
+        triggerEl.addEventListener("pointerdown", startHoldCharge);
+        triggerEl.addEventListener("pointerup", releaseHoldCharge);
+        triggerEl.addEventListener("pointercancel", () => {
+          window.clearTimeout(chargeHoldTimer);
+          isChargedReady = false;
+          triggerEl.classList.remove("is-charging");
+          setExpression("neutral");
+          setProp(persistentProp);
+        });
+        triggerEl.addEventListener("pointerleave", () => {
+          window.clearTimeout(chargeHoldTimer);
+          window.clearTimeout(hoverDwellTimer);
+          if (isChargedReady) releaseHoldCharge();
+        });
+      } else {
+        triggerEl.addEventListener("mousedown", startHoldCharge);
+        triggerEl.addEventListener("mouseup", releaseHoldCharge);
+        triggerEl.addEventListener("touchstart", startHoldCharge, { passive: true });
+        triggerEl.addEventListener("touchend", releaseHoldCharge);
+        triggerEl.addEventListener("mouseleave", () => {
+          window.clearTimeout(chargeHoldTimer);
+          window.clearTimeout(hoverDwellTimer);
+          if (isChargedReady) releaseHoldCharge();
+        });
+      }
       triggerEl.addEventListener("mouseenter", () => {
         if (hoverNoticedOnce) return;
         hoverDwellTimer = window.setTimeout(() => {
@@ -542,22 +570,43 @@
     scheduleNextBlink();
     resetIdleAutonomy();
 
+    const handleMotionChange = () => {
+      if (reducedMotion.matches) {
+        window.clearTimeout(blinkTimer);
+        window.clearTimeout(idleTimer);
+        isBlinking = false;
+        setPartyMode(false);
+        setExpression("neutral");
+        setProp("none");
+        stopTalking();
+        setLookAtShowcase(false);
+      } else {
+        scheduleNextBlink();
+        resetIdleAutonomy();
+      }
+    };
     if (typeof reducedMotion.addEventListener === "function") {
-      reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) {
-          window.clearTimeout(blinkTimer);
-          window.clearTimeout(idleTimer);
-          isBlinking = false;
-          setPartyMode(false);
-          setExpression("neutral");
-          setProp("none");
-          stopTalking();
-          setLookAtShowcase(false);
-        } else {
-          scheduleNextBlink();
-          resetIdleAutonomy();
-        }
-      });
+      reducedMotion.addEventListener("change", handleMotionChange);
+    } else if (typeof reducedMotion.addListener === "function") {
+      reducedMotion.addListener(handleMotionChange);
+    }
+
+    function setKickLiveState(info, justWentLive) {
+      kickLiveInfo = info && info.isLive ? info : null;
+      if (kickLiveInfo && justWentLive) {
+        setExpression("hyped", 3800);
+        setProp("sparks", 3400);
+        spawnFloatBadge("LIVE 🟢", "gold");
+        playAnimClass("is-vibing", 920);
+        speak(
+          "ولّعنا البث المباشر الآن على Kick!! تعالوا الشات 🔥🎮" +
+            (kickLiveInfo.title ? " — " + kickLiveInfo.title : ""),
+          3600,
+          { stateLabel: "LIVE • KICK" }
+        );
+      } else if (!isSpeaking && speechStateEl) {
+        speechStateEl.textContent = kickLiveInfo ? "LIVE • KICK" : (vipUnlocked ? "VIP ★" : "STANDBY");
+      }
     }
 
     return {
@@ -571,6 +620,7 @@
       setPointerLook: setPointerLook,
       setPartyMode: setPartyMode,
       setCrownGlow: setCrownGlow,
+      setKickLiveState: setKickLiveState,
       reactToLightning: reactToLightning,
       celebrate: celebrate,
       spawnFloatBadge: spawnFloatBadge,

@@ -25,19 +25,40 @@
   }
 
   async function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-      return;
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      try {
+        await navigator.clipboard.writeText(text);
+        return;
+      } catch (_) {}
     }
     const temp = document.createElement("textarea");
     temp.value = text;
     temp.setAttribute("readonly", "");
-    temp.style.position = "absolute";
+    temp.style.position = "fixed";
+    temp.style.top = "0";
     temp.style.left = "-9999px";
+    temp.style.fontSize = "16px";
+    temp.style.opacity = "0";
     document.body.appendChild(temp);
+    try {
+      temp.focus({ preventScroll: true });
+    } catch (_) {
+      temp.focus();
+    }
     temp.select();
-    document.execCommand("copy");
+    try {
+      temp.setSelectionRange(0, text.length);
+    } catch (_) {}
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (_) {
+      ok = false;
+    }
     document.body.removeChild(temp);
+    if (!ok) {
+      throw new Error("Copy failed");
+    }
   }
 
   function formatRelativeArabicDate(isoDate) {
@@ -63,6 +84,7 @@
     try {
       const u = new URL(href);
       u.searchParams.delete("obs");
+      u.searchParams.delete("kick");
       return u.toString();
     } catch (_) {
       return href;
@@ -100,28 +122,197 @@
     window.setInterval(update, 10000);
   }
 
+  const DEFAULT_DOC_TITLE = document.title;
+
+  function renderStatusPill(options) {
+    const existing = document.getElementById("stream-status-pill");
+    if (!existing) return;
+
+    const opts = options || {};
+    const wantLink = Boolean(opts.isLive && opts.href);
+    const targetTag = wantLink ? "A" : "SPAN";
+    let pill = existing;
+
+    if (existing.tagName !== targetTag) {
+      const replacement = document.createElement(wantLink ? "a" : "span");
+      replacement.id = "stream-status-pill";
+      existing.replaceWith(replacement);
+      pill = replacement;
+    }
+
+    pill.className = "stream-status-pill" +
+      (opts.isLive ? " is-live" : "") +
+      (opts.isKickLive ? " is-kick-live" : "");
+
+    if (wantLink) {
+      pill.setAttribute("href", opts.href);
+      pill.setAttribute("target", "_blank");
+      pill.setAttribute("rel", "noopener noreferrer");
+    } else {
+      pill.removeAttribute("href");
+      pill.removeAttribute("target");
+      pill.removeAttribute("rel");
+    }
+
+    pill.innerHTML = "";
+    const dot = document.createElement("span");
+    dot.className = "dot-live";
+    dot.setAttribute("aria-hidden", "true");
+    pill.appendChild(dot);
+
+    const textEl = document.createElement("span");
+    textEl.id = "stream-status-text";
+    textEl.textContent = opts.text || "في انتظار البث القادم";
+    pill.appendChild(textEl);
+
+    if (opts.viewerCount > 0) {
+      pill.appendChild(document.createTextNode(" "));
+      const badge = document.createElement("span");
+      badge.className = "stream-viewer-badge ltr-inline";
+      badge.textContent = String(opts.viewerCount) + " LIVE";
+      pill.appendChild(badge);
+    }
+  }
+
   function applyStreamStatus(profile) {
     const isLive = profile.streamStatus === "live";
     const hudDot = document.getElementById("hud-status-dot");
-    const pill = document.getElementById("stream-status-pill");
-    const statusText = document.getElementById("stream-status-text");
 
-    if (hudDot) hudDot.classList.toggle("is-live", isLive);
-    if (statusText && profile.streamStatusText) {
-      statusText.textContent = isLive ? "بث مباشر الآن!" : profile.streamStatusText;
+    if (hudDot) {
+      hudDot.classList.toggle("is-live", isLive);
+      hudDot.classList.remove("is-kick-live");
     }
-    if (pill) {
-      pill.classList.toggle("is-live", isLive);
-      if (isLive && profile.streamUrl) {
-        const link = document.createElement("a");
-        link.className = pill.className;
-        link.id = pill.id;
-        link.href = profile.streamUrl;
-        link.target = "_blank";
-        link.rel = "noopener noreferrer";
-        link.innerHTML = pill.innerHTML;
-        pill.replaceWith(link);
+    renderStatusPill({
+      isLive: isLive,
+      isKickLive: false,
+      href: profile.streamUrl,
+      text: isLive ? "بث مباشر الآن!" : (profile.streamStatusText || "في انتظار البث القادم"),
+      viewerCount: 0,
+    });
+  }
+
+  function applyKickLiveStatus(state, profile, kickRoute) {
+    if (!state) return;
+    const isKickLive = Boolean(state.isLive);
+    const manualLive = profile && profile.streamStatus === "live";
+    const hudDot = document.getElementById("hud-status-dot");
+
+    if (hudDot) {
+      hudDot.classList.toggle("is-kick-live", isKickLive);
+      hudDot.classList.toggle("is-live", isKickLive || manualLive);
+    }
+
+    if (isKickLive) {
+      renderStatusPill({
+        isLive: true,
+        isKickLive: true,
+        href: state.channelUrl || (kickRoute && kickRoute.url) || "https://kick.com/bodrealyt",
+        text: "بث مباشر الآن على Kick",
+        viewerCount: state.viewers || 0,
+      });
+      document.title = "🔴 مباشر الآن على Kick | " + (profile ? profile.name : "Bod Real");
+    } else {
+      renderStatusPill({
+        isLive: manualLive,
+        isKickLive: false,
+        href: profile ? profile.streamUrl : "https://kick.com/bodrealyt",
+        text: manualLive ? "بث مباشر الآن!" : ((profile && profile.streamStatusText) || "في انتظار البث القادم"),
+        viewerCount: 0,
+      });
+      document.title = DEFAULT_DOC_TITLE;
+    }
+
+    const card = document.getElementById("kick-route-card");
+    const previewLink = document.getElementById("kick-live-preview");
+    const previewImg = document.getElementById("kick-live-img");
+    const catPill = document.getElementById("kick-category-pill");
+    const viewersPill = document.getElementById("kick-viewers-pill");
+    const overlayViewers = document.getElementById("kick-overlay-viewers");
+    const statusTag = document.getElementById("kick-status-tag");
+    const liveChip = document.getElementById("kick-live-chip");
+    const descEl = document.getElementById("kick-route-desc");
+    const ctaBtn = document.getElementById("kick-primary-cta");
+    const ctaLabel = ctaBtn ? ctaBtn.querySelector("[data-route-cta]") : null;
+    const quickLink = document.getElementById("kick-quick-link");
+    const channelUrl = state.channelUrl || (kickRoute && kickRoute.url) || "https://kick.com/bodrealyt";
+
+    if (card) card.classList.toggle("is-kick-live", isKickLive);
+    if (quickLink) quickLink.classList.toggle("is-kick-live", isKickLive);
+
+    if (previewLink) {
+      previewLink.hidden = !isKickLive;
+      previewLink.setAttribute("href", channelUrl);
+    }
+    if (previewImg && isKickLive) {
+      const targetSrc = state.thumbnail || "./assets/banner-strip.jpg";
+      if (previewImg.getAttribute("src") !== targetSrc) {
+        previewImg.onerror = function () {
+          previewImg.onerror = null;
+          previewImg.setAttribute("src", "./assets/banner-strip.jpg");
+        };
+        previewImg.setAttribute("src", targetSrc);
       }
+      previewImg.setAttribute("alt", state.title ? ("بث Kick: " + state.title) : "بث بود المباشر على Kick");
+    }
+
+    if (catPill) {
+      if (state.category) {
+        catPill.textContent = state.category;
+        catPill.hidden = false;
+      } else {
+        catPill.hidden = true;
+      }
+    }
+
+    const viewerText = state.viewers > 0 ? (state.viewers + " مشاهد") : "LIVE";
+    if (viewersPill) {
+      if (isKickLive) {
+        viewersPill.textContent = state.viewers > 0 ? ("👁 " + viewerText) : "مباشر الآن";
+        viewersPill.hidden = false;
+      } else if (state.followersCount != null && state.followersCount > 0) {
+        viewersPill.textContent = state.followersCount + " متابع";
+        viewersPill.hidden = false;
+      } else {
+        viewersPill.hidden = true;
+      }
+    }
+    if (overlayViewers) {
+      overlayViewers.textContent = viewerText;
+      overlayViewers.hidden = !isKickLive || state.viewers <= 0;
+    }
+
+    if (statusTag) {
+      statusTag.classList.toggle("is-kick-live", isKickLive);
+      if (isKickLive) {
+        statusTag.textContent = "LIVE الآن";
+      } else if (state.source === "api") {
+        statusTag.textContent = "أوفلاين حاليًا";
+      } else {
+        statusTag.textContent = "البث المباشر";
+      }
+    }
+
+    if (liveChip) {
+      liveChip.hidden = !isKickLive;
+      liveChip.style.borderColor = isKickLive ? "rgba(83, 252, 24, 0.65)" : "";
+      liveChip.style.color = isKickLive ? "var(--accent-kick)" : "";
+      liveChip.style.background = isKickLive ? "var(--accent-kick-soft)" : "";
+    }
+
+    if (descEl) {
+      if (isKickLive && state.title) {
+        descEl.textContent = state.title;
+      } else {
+        descEl.textContent = (kickRoute && kickRoute.subtitle) || "بثوث مباشرة وألعاب وسوالف مع الشات";
+      }
+    }
+
+    if (ctaBtn) {
+      ctaBtn.setAttribute("href", channelUrl);
+      ctaBtn.classList.toggle("route-cta--kick", isKickLive);
+    }
+    if (ctaLabel) {
+      ctaLabel.textContent = isKickLive ? "شاهد البث الآن" : ((kickRoute && kickRoute.cta) || "دخول البث");
     }
   }
 
@@ -308,30 +499,68 @@
     let activeModal = null;
     let returnFocusEl = null;
 
+    function getFocusable(container) {
+      if (!container) return [];
+      return Array.from(
+        container.querySelectorAll(
+          'button:not([disabled]):not([hidden]), a[href], input:not([disabled]):not([hidden]), [tabindex]:not([tabindex="-1"])'
+        )
+      ).filter((el) => el.offsetParent !== null);
+    }
+
+    function trapTabKey(e) {
+      if (!activeModal || e.key !== "Tab") return;
+      const focusables = getFocusable(activeModal);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+
+    document.addEventListener("keydown", trapTabKey);
+
     function open(modalEl, focusTarget, triggerEl) {
       if (!modalEl) return;
       if (activeModal && activeModal !== modalEl) close(activeModal, false);
       activeModal = modalEl;
       returnFocusEl = triggerEl || document.activeElement;
-      if (shellEl) shellEl.inert = true;
+      if (shellEl) {
+        if ("inert" in shellEl) shellEl.inert = true;
+        shellEl.setAttribute("aria-hidden", "true");
+      }
+      document.body.style.overflow = "hidden";
 
       modalEl.hidden = false;
       window.requestAnimationFrame(() => modalEl.classList.add("is-open"));
-      if (focusTarget) focusTarget.focus();
+      if (focusTarget) {
+        window.setTimeout(() => {
+          try { focusTarget.focus(); } catch (_) {}
+        }, 20);
+      }
     }
 
     function close(modalEl, restoreFocus) {
       const target = modalEl || activeModal;
       if (!target || target.hidden) return;
       target.classList.remove("is-open");
-      if (shellEl) shellEl.inert = false;
+      if (shellEl) {
+        if ("inert" in shellEl) shellEl.inert = false;
+        shellEl.removeAttribute("aria-hidden");
+      }
+      document.body.style.overflow = "";
       const focusBack = restoreFocus !== false ? returnFocusEl : null;
       activeModal = null;
 
       window.setTimeout(() => {
         target.hidden = true;
         if (focusBack && typeof focusBack.focus === "function") {
-          focusBack.focus();
+          try { focusBack.focus(); } catch (_) {}
         }
       }, 180);
     }
@@ -346,6 +575,13 @@
   function init() {
     const config = global.BOD_SITE_CONFIG;
     if (!config) return;
+
+    const stingerEl = document.querySelector(".stinger-wipe");
+    if (stingerEl) {
+      window.setTimeout(() => {
+        stingerEl.style.display = "none";
+      }, 900);
+    }
 
     if (initOBSWidgetMode(config)) return;
 
@@ -641,7 +877,7 @@
 
     let stationModeTimer = null;
     const resetSpecialStationMode = () => {
-      document.body.classList.remove.apply(document.body.classList, BODY_WORLD_CLASSES);
+      BODY_WORLD_CLASSES.forEach((cls) => document.body.classList.remove(cls));
       if (mascot) mascot.setPartyMode(false);
       if (atmosphere) atmosphere.setSpecialEffect(null);
       if (stationCodeEl) stationCodeEl.textContent = config.profile.stationCode || "BOD // HUB";
@@ -691,6 +927,27 @@
 
     startStationClock(clockEl, periodEl, mascot);
 
+    // Live Kick broadcast detection & status sync (https://kick.com/bodrealyt)
+    if (global.BodKick) {
+      let announcedLiveToast = false;
+      const kickMonitor = global.BodKick.createKickMonitor({
+        slug: "bodrealyt",
+        channelUrl: (config.routes.kick && config.routes.kick.url) || "https://kick.com/bodrealyt",
+        pollIntervalMs: 60000,
+        onUpdate: function (state, justWentLive) {
+          applyKickLiveStatus(state, config.profile, config.routes.kick);
+          if (mascot && typeof mascot.setKickLiveState === "function") {
+            mascot.setKickLiveState(state, justWentLive);
+          }
+          if (justWentLive && !announcedLiveToast) {
+            announcedLiveToast = true;
+            showToast(toastEl, "🟢 بث مباشر الآن على Kick! حياك الشات");
+          }
+        },
+      });
+      kickMonitor.start();
+    }
+
     if (speechNextBtn) {
       speechNextBtn.addEventListener("click", () => {
         mascot.sayNextLine();
@@ -710,7 +967,7 @@
 
     // Mascot subtle pointer gaze + Blackout flashlight coordinate tracking
     if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.addEventListener("pointermove", (e) => {
+      window.addEventListener(window.PointerEvent ? "pointermove" : "mousemove", (e) => {
         if (e.pointerType === "touch") return;
         document.documentElement.style.setProperty("--spot-x", e.clientX.toFixed(0) + "px");
         document.documentElement.style.setProperty("--spot-y", e.clientY.toFixed(0) + "px");
@@ -796,7 +1053,7 @@
       renderSecretPass();
       modalCtrl.open(secretModal, secretClose, triggerEl);
       audio.playClickConfirm();
-      mascot.speak("هنا سجل الأسرار الـ 34 والإنجازات! شف تقدمك 👀🎫", 2400);
+      mascot.speak("هنا سجل الأسرار الـ " + eggCatalog.length + " والإنجازات! شف تقدمك 👀🎫", 2400);
     };
 
     if (tabBtnSecrets) tabBtnSecrets.addEventListener("click", () => setPassTab("secrets"));
@@ -1046,8 +1303,8 @@
     if (shareBtn) {
       shareBtn.addEventListener("click", async () => {
         const shareUrl = window.location.href;
-        try {
-          if (navigator.share && shareUrl.startsWith("http")) {
+        if (navigator.share && shareUrl.startsWith("http")) {
+          try {
             await navigator.share({
               title: config.profile.name + " | " + config.profile.tagline,
               text: config.profile.bio,
@@ -1055,17 +1312,19 @@
             });
             mascot.speak("يعطيك العافية على مشاركة الصفحة!", 2200);
             return;
+          } catch (err) {
+            if (err && err.name === "AbortError") return;
           }
+        }
+        try {
           await copyText(shareUrl);
           audio.playClickConfirm();
           shareBtn.classList.add("is-copied");
           showToast(toastEl, "تم نسخ رابط الصفحة للمشاركة ✓");
           mascot.speak("تم نسخ الرابط! أرسله لأخوياك.", 2200);
           window.setTimeout(() => shareBtn.classList.remove("is-copied"), 2000);
-        } catch (err) {
-          if (!err || err.name !== "AbortError") {
-            showToast(toastEl, "انسخ الرابط من شريط المتصفح للمشاركة");
-          }
+        } catch (_) {
+          showToast(toastEl, "انسخ الرابط من شريط المتصفح للمشاركة");
         }
       });
     }

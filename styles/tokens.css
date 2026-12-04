@@ -1,8 +1,8 @@
 :root {
   /* Typography */
-  --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
-  --font-display: "Chakra Petch", "IBM Plex Sans Arabic", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-ar: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: "Chakra Petch", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -53,6 +53,8 @@
   --accent-ig: #f472b6;
   --accent-ig-warm: #fb923c;
   --accent-discord: #818cf8;
+  --accent-kick: #53fc18;
+  --accent-kick-soft: rgba(83, 252, 24, 0.14);
   --status-live: #7ad65b;
   --status-stream: #ff4d6d;
 

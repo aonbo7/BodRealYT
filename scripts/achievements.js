@@ -34,7 +34,7 @@
       id: "ach_all_eggs",
       icon: "👑",
       title: "ملك أسرار بود",
-      desc: "اكتشفت كل الـ 34 سرًا بالكامل!",
+      desc: "اكتشفت كل أسرار المحطة بالكامل!",
       pts: 500,
       check: (s) => s.totalEggs > 0 && s.eggs.length >= s.totalEggs,
     },

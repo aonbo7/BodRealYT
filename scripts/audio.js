@@ -14,6 +14,19 @@
     let filterNode = null;
     let ambientNoiseBuffer = null;
     let thunderNoiseBuffer = null;
+    let iosUnlocked = false;
+
+    function unlockIOSAudio(audioCtx) {
+      if (iosUnlocked || !audioCtx) return;
+      try {
+        const silentBuf = audioCtx.createBuffer(1, 1, 22050);
+        const src = audioCtx.createBufferSource();
+        src.buffer = silentBuf;
+        src.connect(audioCtx.destination);
+        src.start(0);
+        iosUnlocked = true;
+      } catch (_) {}
+    }
 
     function ensureContext() {
       if (!AudioCtx) return null;
@@ -24,6 +37,7 @@
         masterGain.connect(ctx.destination);
       }
       if (ctx.state === "suspended") {
+        unlockIOSAudio(ctx);
         ctx.resume().catch(function () {});
       }
       return ctx;
@@ -144,10 +158,12 @@
       gain.gain.linearRampToValueAtTime(volume, startAt + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
-      osc.connect(gain);
+      src.connect(gain);
       gain.connect(masterGain);
-      osc.start(startAt);
-      osc.stop(startAt + duration + 0.02);
+      try {
+        osc.start(startAt);
+        osc.stop(startAt + duration + 0.02);
+      } catch (_) {}
     }
 
     function playSequence(notes, type, volume, stepSec) {
@@ -207,12 +223,14 @@
         gain.gain.linearRampToValueAtTime(0.24, now + 0.12);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
 
-        src.connect(lowpass);
-        lowpass.connect(gain);
-        gain.connect(masterGain);
+      src.connect(lowpass);
+      lowpass.connect(gain);
+      gain.connect(masterGain);
+      try {
         src.start(now);
         src.stop(now + 1.6);
-      },
+      } catch (_) {}
+    },
     };
   }
 

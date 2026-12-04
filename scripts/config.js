@@ -13,9 +13,10 @@ window.BOD_SITE_CONFIG = {
     avatarSrc: "./assets/avatar.png",
     bannerSrc: "./assets/banner-strip.jpg",
     stationCode: "BOD // HUB",
+    streamPlatform: "kick",
     streamStatus: "standby", // "live" | "standby"
     streamStatusText: "في انتظار البث القادم",
-    streamUrl: "https://www.youtube.com/@BodRealYT/live",
+    streamUrl: "https://kick.com/bodrealyt",
   },
 
   routes: {
@@ -30,9 +31,20 @@ window.BOD_SITE_CONFIG = {
       status: "active",
       bodQuip: "حياك بيوتيوب! هنا المقاطع الرئيسية والتحديات والضحك.",
     },
+    kick: {
+      id: "kick",
+      code: "RT-02",
+      title: "Kick",
+      subtitle: "بثوث مباشرة وألعاب وسوالف مع الشات",
+      handle: "bodrealyt",
+      cta: "دخول البث",
+      url: "https://kick.com/bodrealyt",
+      status: "active",
+      bodQuip: "هنا بثوث Kick المباشرة! لما تشتغل الإشارة الخضراء يعني حنا لايف الآن 🟢🔥",
+    },
     tiktok: {
       id: "tiktok",
-      code: "RT-02",
+      code: "RT-03",
       title: "TikTok",
       subtitle: "مقاطع سريعة ولقطات مختارة من البثوث",
       handle: "@BodRealYT",
@@ -43,7 +55,7 @@ window.BOD_SITE_CONFIG = {
     },
     instagram: {
       id: "instagram",
-      code: "RT-03",
+      code: "RT-04",
       title: "Instagram",
       subtitle: "ستوريات وكواليس اليوميات",
       handle: "@BodRealYT",
@@ -54,7 +66,7 @@ window.BOD_SITE_CONFIG = {
     },
     x: {
       id: "x",
-      code: "RT-04",
+      code: "RT-05",
       title: "X",
       subtitle: "تحديثات البث والسوالف اليومية",
       handle: "@BodRealYT",
@@ -65,7 +77,7 @@ window.BOD_SITE_CONFIG = {
     },
     discord: {
       id: "discord",
-      code: "RT-05",
+      code: "RT-06",
       title: "Bod Community",
       subtitle: "سيرفر المجتمع • Discord Server - Free to join",
       handle: "Discord",

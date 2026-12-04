@@ -30,7 +30,12 @@
     let steamWisps = [];
     let ufoShip = null;
     let bolt = null;
-    let nextLightningAt = performance.now() + 8000;
+    const getNow = function () {
+      return window.performance && typeof window.performance.now === "function"
+        ? window.performance.now()
+        : Date.now();
+    };
+    let nextLightningAt = getNow() + 8000;
     let nextPopAt = 0;
     let targetPx = 0;
     let targetPy = 0;
@@ -173,7 +178,7 @@
       }
       const minGap = mode === "storm" ? 5500 : 14000;
       const randGap = mode === "storm" ? 5500 : 12000;
-      nextLightningAt = performance.now() + minGap + Math.random() * randGap;
+      nextLightningAt = getNow() + minGap + Math.random() * randGap;
     }
 
     function triggerPixelBurst(originX, originY, count) {
@@ -201,7 +206,7 @@
 
     function setSpecialEffect(name, durationMs) {
       specialEffect = name || null;
-      specialUntil = name ? performance.now() + (durationMs || 9000) : 0;
+      specialUntil = name ? getNow() + (durationMs || 9000) : 0;
       shootingStars = [];
       ufoShip = null;
       nextPopAt = 0;
@@ -508,9 +513,9 @@
       splashes = [];
       buildParticles();
       if (mode === "storm") {
-        nextLightningAt = performance.now() + 2500;
+        nextLightningAt = getNow() + 2500;
       } else if (mode === "rain") {
-        nextLightningAt = performance.now() + 10000;
+        nextLightningAt = getNow() + 10000;
       }
       start();
       return mode;
@@ -525,16 +530,19 @@
     }
 
     window.addEventListener("resize", resize, { passive: true });
-    window.addEventListener("pointermove", handlePointerMove, { passive: true });
+    window.addEventListener(window.PointerEvent ? "pointermove" : "mousemove", handlePointerMove, { passive: true });
     document.addEventListener("visibilitychange", () => {
       if (document.hidden) stop();
       else start();
     });
 
+    const onReducedMotionChange = () => {
+      if (reducedMotion.matches) setMode("calm");
+    };
     if (typeof reducedMotion.addEventListener === "function") {
-      reducedMotion.addEventListener("change", () => {
-        if (reducedMotion.matches) setMode("calm");
-      });
+      reducedMotion.addEventListener("change", onReducedMotionChange);
+    } else if (typeof reducedMotion.addListener === "function") {
+      reducedMotion.addListener(onReducedMotionChange);
     }
 
     resize();
