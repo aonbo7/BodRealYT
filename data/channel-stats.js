@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-04T17:16:49.551Z",
+  "updatedAt": "2026-12-04T22:26:06.933Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -13,11 +13,22 @@ window.BOD_CHANNEL_STATS = {
     "source": "sync",
     "videos": [
       {
+        "videoId": "fe84kFU0cjQ",
+        "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
+        "publishedAt": "2026-12-04T21:00:44+00:00",
+        "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
+        "views": 467,
+        "likes": 1,
+        "ratingAvg": 5,
+        "isShort": true,
+        "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
+      },
+      {
         "videoId": "xAZAP-p03uc",
         "title": "تحدي الايرون !",
         "publishedAt": "2025-08-18T11:23:59+00:00",
         "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-        "views": 117,
+        "views": 118,
         "likes": 9,
         "ratingAvg": 5,
         "isShort": false,
@@ -28,7 +39,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "العاب الإندي",
         "publishedAt": "2025-06-04T13:32:53+00:00",
         "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-        "views": 133,
+        "views": 134,
         "likes": 11,
         "ratingAvg": 5,
         "isShort": false,
@@ -38,9 +49,17 @@ window.BOD_CHANNEL_STATS = {
   },
   "kick": {
     "slug": "bodrealyt",
-    "followersCount": 10,
+    "followersCount": 11,
     "clipsCount": 0,
     "recentVods": [
+      {
+        "id": 141941009,
+        "title": "شركة سام للنصب و الطبخ المحدودة",
+        "createdAt": "2026-12-04 18:54:51",
+        "durationMs": 5810000,
+        "views": 24,
+        "category": "Just Chatting"
+      },
       {
         "id": 141558210,
         "title": "نلعب العاب و نسولف شوي",
