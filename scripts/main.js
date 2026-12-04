@@ -1082,6 +1082,8 @@
     startStationClock(clockEl, periodEl, mascot);
 
     // Live Kick broadcast detection & status sync (https://kick.com/bodrealyt)
+    let kickMonitorRef = null;
+    let analyticsCtrl = null;
     const kickQuickLink = document.getElementById("kick-quick-link");
     if (kickQuickLink) {
       const notifyKickOffline = (e) => {
@@ -1101,12 +1103,13 @@
 
     if (global.BodKick) {
       let announcedLiveToast = false;
-      const kickMonitor = global.BodKick.createKickMonitor({
+      kickMonitorRef = global.BodKick.createKickMonitor({
         slug: "bodrealyt",
         channelUrl: (config.routes.kick && config.routes.kick.url) || "https://kick.com/bodrealyt",
         pollIntervalMs: 60000,
         onUpdate: function (state, justWentLive) {
           applyKickLiveStatus(state, config.profile, config.routes.kick);
+          if (analyticsCtrl) analyticsCtrl.renderAll();
           if (mascot && typeof mascot.setKickLiveState === "function") {
             mascot.setKickLiveState(state, justWentLive);
           }
@@ -1116,7 +1119,7 @@
           }
         },
       });
-      kickMonitor.start();
+      kickMonitorRef.start();
     }
 
     if (speechNextBtn) {
@@ -1755,6 +1758,83 @@
       });
     }
 
+    // Channel Analytics Modal (YouTube & Kick)
+    const analyticsModal = document.getElementById("analytics-modal-backdrop");
+    const analyticsClose = document.getElementById("analytics-close-btn");
+    const openAnalyticsBtn = document.getElementById("open-analytics");
+    const ytAnalyticsBtn = document.getElementById("yt-analytics-btn");
+    const kickAnalyticsBtn = document.getElementById("kick-analytics-btn");
+
+    if (global.BodAnalytics && analyticsModal) {
+      analyticsCtrl = global.BodAnalytics.createAnalyticsController({
+        kickSlug: "bodrealyt",
+        formatRelativeDate: formatRelativeArabicDate,
+        getKickLiveState: function () {
+          return kickMonitorRef ? kickMonitorRef.getState() : null;
+        },
+        onWatchYoutube: function (video) {
+          if (!video) return;
+          if (video.videoId && window.location.protocol.startsWith("http") && theaterModal) {
+            modalCtrl.close(analyticsModal, false);
+            window.setTimeout(() => {
+              selectTheaterVideo(video);
+              modalCtrl.open(theaterModal, theaterClose, openAnalyticsBtn);
+            }, 190);
+          } else if (video.url) {
+            window.open(video.url, "_blank", "noopener,noreferrer");
+          }
+        },
+        tabYtBtn: document.getElementById("tab-btn-analytics-yt"),
+        tabKickBtn: document.getElementById("tab-btn-analytics-kick"),
+        ytPanel: document.getElementById("analytics-yt-panel"),
+        kickPanel: document.getElementById("analytics-kick-panel"),
+        ytKpiGrid: document.getElementById("analytics-yt-kpis"),
+        ytBarsEl: document.getElementById("analytics-yt-bars"),
+        ytMetaNote: document.getElementById("analytics-yt-meta"),
+        kickStatusBanner: document.getElementById("analytics-kick-status"),
+        kickStatusText: document.getElementById("analytics-kick-status-text"),
+        kickSourcePill: document.getElementById("analytics-kick-source"),
+        kickKpiGrid: document.getElementById("analytics-kick-kpis"),
+        kickBarsEl: document.getElementById("analytics-kick-bars"),
+        kickClipsNote: document.getElementById("analytics-kick-clips"),
+        kickRefreshBtn: document.getElementById("analytics-kick-refresh"),
+      });
+    }
+
+    const openAnalyticsModal = (initialTab, triggerEl) => {
+      if (!analyticsModal || !analyticsCtrl) return;
+      const tab = initialTab === "kick" ? "kick" : "youtube";
+      analyticsCtrl.setTab(tab);
+      analyticsCtrl.renderAll();
+      analyticsCtrl.refreshKickLive();
+      modalCtrl.open(analyticsModal, analyticsClose, triggerEl || openAnalyticsBtn);
+      audio.playClickConfirm();
+      mascot.speak(
+        tab === "kick"
+          ? "هنا تحليلات بثوث Kick المباشرة والـ VODs! 📊🟢"
+          : "هنا تحليلات قناة BOD YT وأداء المقاطع! 📊🔴",
+        2400
+      );
+    };
+
+    if (openAnalyticsBtn) {
+      openAnalyticsBtn.addEventListener("click", () => openAnalyticsModal("youtube", openAnalyticsBtn));
+    }
+    if (ytAnalyticsBtn) {
+      ytAnalyticsBtn.addEventListener("click", () => openAnalyticsModal("youtube", ytAnalyticsBtn));
+    }
+    if (kickAnalyticsBtn) {
+      kickAnalyticsBtn.addEventListener("click", () => openAnalyticsModal("kick", kickAnalyticsBtn));
+    }
+    if (analyticsClose) {
+      analyticsClose.addEventListener("click", () => modalCtrl.close(analyticsModal));
+    }
+    if (analyticsModal) {
+      analyticsModal.addEventListener("click", (e) => {
+        if (e.target === analyticsModal) modalCtrl.close(analyticsModal);
+      });
+    }
+
     // Global Escape, Alt-Shortcuts & Dual-Layout Secret Codes
     const keyTracker = global.BodEasterEggs
       ? global.BodEasterEggs.createKeyTracker(runEggObject)
@@ -1766,6 +1846,7 @@
         if (active === theaterModal) closeTheaterModal();
         else if (active === qrModal) modalCtrl.close(qrModal);
         else if (active === secretModal) modalCtrl.close(secretModal);
+        else if (active === analyticsModal) modalCtrl.close(analyticsModal);
         return;
       }
       if (modalCtrl.getActive() || e.ctrlKey || e.metaKey) return;
@@ -1787,6 +1868,9 @@
         } else if (key === "e") {
           e.preventDefault();
           openSecretPass(secretTicketBtn);
+        } else if (key === "a") {
+          e.preventDefault();
+          openAnalyticsModal("youtube", openAnalyticsBtn);
         }
         return;
       }
@@ -1821,6 +1905,9 @@
         window.setTimeout(openQRModal, 300);
       } else if (qModal === "secrets") {
         window.setTimeout(() => openSecretPass(secretTicketBtn, "secrets"), 300);
+      } else if (qModal === "analytics") {
+        const qTab = urlParams.get("tab") === "kick" ? "kick" : "youtube";
+        window.setTimeout(() => openAnalyticsModal(qTab, openAnalyticsBtn), 300);
       }
     } catch (_) {}
 

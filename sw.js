@@ -1,4 +1,4 @@
-const CACHE_NAME = "bodreal-hub-v2";
+const CACHE_NAME = "bodreal-hub-v3";
 const PRECACHE_ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,7 @@ const PRECACHE_ASSETS = [
   "./styles/main.css",
   "./data/latest-video.js",
   "./data/kick-status.js",
+  "./data/channel-stats.js",
   "./data/mascot-lines.js",
   "./scripts/config.js",
   "./scripts/audio.js",
@@ -15,6 +16,7 @@ const PRECACHE_ASSETS = [
   "./scripts/mascot.js",
   "./scripts/qr.js",
   "./scripts/kick.js",
+  "./scripts/analytics.js",
   "./scripts/easter-eggs.js",
   "./scripts/achievements.js",
   "./scripts/main.js",

@@ -1,4 +1,4 @@
-name: Update Latest YouTube Video
+name: Update Latest YouTube Video & Channel Stats
 
 on:
   push:
@@ -20,20 +20,22 @@ jobs:
     env:
       # القناة الرسمية @BodRealYT
       YOUTUBE_CHANNEL_ID: "UCBRLwqlfEMgp8jjArgL8dkw"
+      # اختياري: أضف YOUTUBE_API_KEY في GitHub Secrets للحصول على إحصائيات YouTube Data API v3 الرسمية
+      YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Fetch latest videos from @BodRealYT
+      - name: Fetch latest videos & channel analytics
         run: |
           node -e '
             const fs = require("fs");
             (async () => {
               let channelId = (process.env.YOUTUBE_CHANNEL_ID || "").trim();
+              const apiKey = (process.env.YOUTUBE_API_KEY || "").trim();
 
               if (!channelId) {
-                const handleUrl = "https://www.youtube.com/@BodRealYT";
-                const htmlRes = await fetch(handleUrl, {
+                const htmlRes = await fetch("https://www.youtube.com/@BodRealYT", {
                   headers: { "User-Agent": "Mozilla/5.0" }
                 });
                 const html = await htmlRes.text();
@@ -48,15 +50,19 @@ jobs:
                 channelId = idMatch[1];
               }
 
-              const rssRes = await fetch(
-                "https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId
-              );
-              const xml = await rssRes.text();
-              const entries = Array.from(xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)).slice(0, 6);
-              if (entries.length === 0) {
-                console.log("No video entries found in RSS.");
-                process.exit(0);
-              }
+              const parseCompactCount = (str) => {
+                if (!str) return null;
+                const clean = String(str).replace(/,/g, "").trim();
+                const m = clean.match(/([\d.]+)\s*([KMB])?/i);
+                if (!m) return null;
+                const num = parseFloat(m[1]);
+                if (!Number.isFinite(num)) return null;
+                const unit = (m[2] || "").toUpperCase();
+                if (unit === "K") return Math.round(num * 1000);
+                if (unit === "M") return Math.round(num * 1000000);
+                if (unit === "B") return Math.round(num * 1000000000);
+                return Math.round(num);
+              };
 
               const decodeXml = (s) =>
                 s
@@ -77,6 +83,16 @@ jobs:
                 return "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
               }
 
+              const rssRes = await fetch(
+                "https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId
+              );
+              const xml = await rssRes.text();
+              const entries = Array.from(xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)).slice(0, 15);
+              if (entries.length === 0) {
+                console.log("No video entries found in RSS.");
+                process.exit(0);
+              }
+
               const rawParsed = entries
                 .map((m) => {
                   const entry = m[1];
@@ -85,6 +101,7 @@ jobs:
                   const pubMatch = entry.match(/<published>([^<]+)<\/published>/);
                   const linkMatch = entry.match(/<link[^>]+href="([^"]+)"/);
                   const viewsMatch = entry.match(/<media:statistics[^>]+views="(\d+)"/);
+                  const likesMatch = entry.match(/<media:starRating[^>]+count="(\d+)"[^>]+average="([\d.]+)"/);
                   if (!vidMatch || !titleMatch) return null;
 
                   const videoId = vidMatch[1];
@@ -96,6 +113,8 @@ jobs:
                     publishedAt: pubMatch ? pubMatch[1] : "",
                     url: rawLink || ("https://www.youtube.com/watch?v=" + videoId),
                     views: viewsMatch ? Number(viewsMatch[1]) : null,
+                    likes: likesMatch ? Number(likesMatch[1]) : null,
+                    ratingAvg: likesMatch ? Number(likesMatch[2]) : null,
                     isShort,
                   };
                 })
@@ -112,10 +131,9 @@ jobs:
                 process.exit(0);
               }
 
-              // تفضيل أحدث فيديو طويل كعرض رئيسي إن وجد
               const featured = parsed.find((item) => !item.isShort) || parsed[0];
               const recentPool = [featured, ...parsed.filter((item) => item.videoId !== featured.videoId)].slice(0, 3);
-              const payload = {
+              const latestPayload = {
                 videoId: featured.videoId,
                 title: featured.title,
                 publishedAt: featured.publishedAt,
@@ -126,22 +144,128 @@ jobs:
                 recent: recentPool,
               };
 
-              const out =
-                "window.BOD_LATEST_VIDEO = " +
-                JSON.stringify(payload, null, 2) +
+              fs.writeFileSync(
+                "data/latest-video.js",
+                "window.BOD_LATEST_VIDEO = " + JSON.stringify(latestPayload, null, 2) + ";\n",
+                "utf8"
+              );
+
+              // Fetch channel statistics (official API if secret is set, otherwise public /about metadata)
+              let prevStats = {};
+              try {
+                const rawPrev = fs.readFileSync("data/channel-stats.js", "utf8");
+                const jsonStr = rawPrev.slice(rawPrev.indexOf("{"), rawPrev.lastIndexOf("}") + 1);
+                prevStats = JSON.parse(jsonStr);
+              } catch (_) {}
+
+              const ytStats = Object.assign(
+                {
+                  channelId,
+                  handle: "@BodRealYT",
+                  subscribers: null,
+                  totalViews: null,
+                  videoCount: null,
+                  joinedDate: "",
+                  source: "sync",
+                },
+                prevStats.youtube || {}
+              );
+
+              if (apiKey) {
+                try {
+                  const apiRes = await fetch(
+                    "https://www.googleapis.com/youtube/v3/channels?part=statistics,snippet&id=" +
+                      encodeURIComponent(channelId) +
+                      "&key=" +
+                      encodeURIComponent(apiKey)
+                  );
+                  if (apiRes.ok) {
+                    const apiJson = await apiRes.json();
+                    const ch = apiJson.items && apiJson.items[0];
+                    if (ch && ch.statistics) {
+                      ytStats.subscribers = Number(ch.statistics.subscriberCount) || ytStats.subscribers;
+                      ytStats.totalViews = Number(ch.statistics.viewCount) || ytStats.totalViews;
+                      ytStats.videoCount = Number(ch.statistics.videoCount) || ytStats.videoCount;
+                      ytStats.source = "youtube-api-v3";
+                    }
+                  }
+                } catch (_) {}
+              } else {
+                try {
+                  const aboutRes = await fetch("https://www.youtube.com/channel/" + channelId + "/about", {
+                    headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "en" }
+                  });
+                  if (aboutRes.ok) {
+                    const aboutHtml = await aboutRes.text();
+                    const subM = aboutHtml.match(/"aboutChannelViewModel"[\s\S]*?"subscriberCountText":"([^"]+)"/);
+                    const viewM = aboutHtml.match(/"aboutChannelViewModel"[\s\S]*?"viewCountText":"([^"]+)"/);
+                    const vidM = aboutHtml.match(/"aboutChannelViewModel"[\s\S]*?"videoCountText":"([^"]+)"/);
+                    const joinM = aboutHtml.match(/"aboutChannelViewModel"[\s\S]*?"joinedDateText":\{"content":"([^"]+)"/);
+                    if (subM) ytStats.subscribers = parseCompactCount(subM[1]);
+                    if (viewM) ytStats.totalViews = parseCompactCount(viewM[1]);
+                    if (vidM) ytStats.videoCount = parseCompactCount(vidM[1]);
+                    if (joinM) ytStats.joinedDate = joinM[1];
+                    ytStats.source = "sync";
+                  }
+                } catch (_) {}
+              }
+              ytStats.videos = parsed;
+
+              // Non-fatal Kick fallback snapshot
+              const kickStats = Object.assign(
+                { slug: "bodrealyt", followersCount: null, clipsCount: 0, recentVods: [], source: "snapshot" },
+                prevStats.kick || {}
+              );
+              try {
+                const kRes = await fetch("https://kick.com/api/v2/channels/bodrealyt", {
+                  headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0" }
+                });
+                if (kRes.ok && (kRes.headers.get("content-type") || "").includes("json")) {
+                  const kData = await kRes.json();
+                  if (kData && kData.followers_count != null) {
+                    kickStats.followersCount = Number(kData.followers_count);
+                  }
+                }
+                const vRes = await fetch("https://kick.com/api/v2/channels/bodrealyt/videos", {
+                  headers: { "Accept": "application/json", "User-Agent": "Mozilla/5.0" }
+                });
+                if (vRes.ok && (vRes.headers.get("content-type") || "").includes("json")) {
+                  const vData = await vRes.json();
+                  if (Array.isArray(vData)) {
+                    kickStats.recentVods = vData.slice(0, 6).map((v) => ({
+                      id: v.id,
+                      title: v.session_title || "بث مباشر",
+                      createdAt: v.created_at || "",
+                      durationMs: Number(v.duration) || 0,
+                      views: Number(v.views) || 0,
+                      category: (v.categories && v.categories[0] && v.categories[0].name) || "",
+                    }));
+                  }
+                }
+              } catch (_) {}
+
+              const statsPayload = {
+                updatedAt: new Date().toISOString(),
+                youtube: ytStats,
+                kick: kickStats,
+              };
+              const statsOut =
+                "/**\n * بيانات تحليلات القنوات الرسمية (YouTube & Kick)\n */\n" +
+                "window.BOD_CHANNEL_STATS = " +
+                JSON.stringify(statsPayload, null, 2) +
                 ";\n";
-              fs.writeFileSync("data/latest-video.js", out, "utf8");
-              console.log("Updated latest-video.js:", payload.videoId, payload.title);
+              fs.writeFileSync("data/channel-stats.js", statsOut, "utf8");
+              console.log("Updated latest-video.js & channel-stats.js:", latestPayload.videoId);
             })();
           '
 
-      - name: Commit updated video feed if changed
+      - name: Commit updated video & channel stats if changed
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add data/latest-video.js
+          git add data/latest-video.js data/channel-stats.js
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update latest YouTube video"
+            git commit -m "chore: update YouTube feed and channel stats"
             git push
           else
             echo "No changes to commit."

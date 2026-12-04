@@ -2156,6 +2156,7 @@ body.is-blackout-mode .lamp-glow {
 .route-cta svg {
   width: 14px;
   height: 14px;
+  flex-shrink: 0;
 }
 
 /* 02. KICK LIVE BROADCAST ROUTE CARD */
@@ -3097,6 +3098,266 @@ body.is-blackout-mode .lamp-glow {
 }
 
 /* ==========================================================================
+   CHANNEL ANALYTICS MODAL (YOUTUBE & KICK)
+   ========================================================================== */
+.qr-modal--analytics {
+  width: min(100%, 640px);
+}
+
+.analytics-kpis {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+@media (min-width: 560px) {
+  .analytics-kpis {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.analytics-kpi-card {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  background: rgba(5, 12, 20, 0.82);
+  border: 1px solid var(--border-subtle);
+  text-align: start;
+}
+
+.analytics-kpi-card.is-yt {
+  border-color: rgba(255, 77, 77, 0.4);
+}
+
+.analytics-kpi-card.is-kick {
+  border-color: rgba(83, 252, 24, 0.4);
+}
+
+.analytics-kpi-card.is-amber {
+  border-color: var(--border-amber);
+}
+
+.analytics-kpi-label {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.analytics-kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-kpi-card.is-yt .analytics-kpi-value {
+  color: #ff8080;
+}
+
+.analytics-kpi-card.is-kick .analytics-kpi-value {
+  color: var(--accent-kick);
+}
+
+.analytics-kpi-card.is-amber .analytics-kpi-value {
+  color: var(--accent-amber);
+}
+
+.analytics-kpi-sub {
+  font-size: 0.7rem;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.analytics-section-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+.analytics-bars-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-inline-end: 2px;
+}
+
+.analytics-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  background: rgba(5, 12, 20, 0.76);
+  border: 1px solid var(--border-subtle);
+}
+
+.analytics-bar-row.is-top {
+  border-color: var(--border-amber);
+}
+
+.analytics-bar-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.analytics-row-title,
+.analytics-row-title-static {
+  font-size: 0.83rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-align: start;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.analytics-row-title:hover {
+  color: var(--accent-amber);
+}
+
+.analytics-row-metrics {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  font-size: 0.74rem;
+}
+
+.analytics-chip {
+  padding: 1px 6px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+}
+
+.analytics-metric-strong {
+  font-weight: 700;
+  color: var(--accent-amber);
+  font-variant-numeric: tabular-nums;
+}
+
+.analytics-bar-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--bg-inset);
+  overflow: hidden;
+}
+
+.analytics-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 360ms var(--ease-out);
+}
+
+.analytics-bar-fill.is-yt {
+  background: linear-gradient(90deg, #ff4d4d, #f0b142);
+}
+
+.analytics-bar-fill.is-kick {
+  background: linear-gradient(90deg, #53fc18, #4cc9f0);
+}
+
+.analytics-bar-sub {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.analytics-best-tag {
+  color: var(--accent-amber);
+  font-weight: 700;
+}
+
+.analytics-status-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+
+.analytics-status-strip.is-live {
+  border-color: rgba(83, 252, 24, 0.65);
+  background: rgba(83, 252, 24, 0.1);
+}
+
+.analytics-status-left,
+.analytics-status-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.analytics-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-muted);
+}
+
+.analytics-status-strip.is-live .analytics-status-dot {
+  background: var(--accent-kick);
+  box-shadow: 0 0 10px var(--accent-kick);
+  animation: liveDotPulse 1.4s ease-in-out infinite;
+}
+
+.analytics-source-pill {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.analytics-refresh-btn {
+  padding: 3px 9px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(76, 201, 240, 0.4);
+  background: rgba(76, 201, 240, 0.1);
+  color: var(--accent-cyan);
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition: background-color var(--dur-fast);
+}
+
+.analytics-refresh-btn:hover:not(:disabled) {
+  background: rgba(76, 201, 240, 0.22);
+}
+
+.analytics-refresh-btn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.analytics-meta-note,
+.analytics-empty {
+  margin: 0;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* ==========================================================================
    OBS BROWSER SOURCE WIDGET MODE (?obs=qr)
    ========================================================================== */
 body.is-obs-mode {
@@ -3380,11 +3641,12 @@ body.is-obs-mode .obs-qr-widget.is-kick-live .obs-live-dot {
   .hud-dock-actions {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 6px;
   }
 
   .hud-dock-actions > .hud-btn {
-    flex: 1;
+    flex: 1 1 auto;
   }
 
   .hero-open-zone {
@@ -3458,10 +3720,16 @@ body.is-obs-mode .obs-qr-widget.is-kick-live .obs-live-dot {
 
   .feature-actions {
     width: 100%;
+    flex-wrap: wrap;
   }
 
   .feature-actions .route-cta {
-    flex: 1;
+    flex: 1 1 auto;
+    white-space: nowrap;
+  }
+
+  .feature-actions > :first-child {
+    flex: 1 0 100%;
   }
 
   .card-tiktok {

@@ -217,6 +217,20 @@
             <button
               type="button"
               class="hud-btn"
+              id="open-analytics"
+              title="تحليل قناتي YouTube و Kick (Alt+A)"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10" />
+                <line x1="12" y1="20" x2="12" y2="4" />
+                <line x1="6" y1="20" x2="6" y2="14" />
+              </svg>
+              <span>تحليل</span>
+            </button>
+
+            <button
+              type="button"
+              class="hud-btn"
               id="open-qr"
               title="عرض وتحميل باركود QR للبث (Alt+Q)"
             >
@@ -743,6 +757,14 @@
                     <path d="M17 17 7 7M7 16V7h9" />
                   </svg>
                 </a>
+                <button
+                  type="button"
+                  class="route-cta route-cta--secondary"
+                  id="yt-analytics-btn"
+                  title="عرض تحليل قناة YouTube"
+                >
+                  <span>تحليل</span>
+                </button>
               </div>
             </div>
           </article>
@@ -820,6 +842,14 @@
                     <circle cx="12" cy="12" r="9" />
                     <line x1="9" y1="9" x2="15" y2="15" />
                   </svg>
+                </button>
+                <button
+                  type="button"
+                  class="route-cta route-cta--secondary"
+                  id="kick-analytics-btn"
+                  title="عرض تحليل قناة Kick"
+                >
+                  <span>تحليل</span>
                 </button>
               </div>
             </div>
@@ -1183,6 +1213,78 @@
       </div>
     </div>
 
+    <!-- Channel Analytics Modal (YouTube & Kick) -->
+    <div
+      class="qr-modal-backdrop"
+      id="analytics-modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="analytics-modal-title"
+      hidden
+    >
+      <div class="qr-modal qr-modal--analytics">
+        <div class="qr-modal-header">
+          <h2 class="qr-modal-title" id="analytics-modal-title">تحليل القنوات // CHANNEL ANALYTICS</h2>
+          <button
+            type="button"
+            class="qr-close-btn"
+            id="analytics-close-btn"
+            aria-label="إغلاق تحليل القناة"
+          >
+            ✕
+          </button>
+        </div>
+        <div class="secret-modal-body">
+          <div class="secret-modal-tabs" role="tablist" aria-label="اختيار منصة التحليل">
+            <button
+              type="button"
+              class="secret-tab-btn is-active"
+              id="tab-btn-analytics-yt"
+              role="tab"
+              aria-selected="true"
+            >
+              YouTube • BOD YT
+            </button>
+            <button
+              type="button"
+              class="secret-tab-btn"
+              id="tab-btn-analytics-kick"
+              role="tab"
+              aria-selected="false"
+            >
+              Kick • bodrealyt
+            </button>
+          </div>
+
+          <div class="secret-tab-panel" id="analytics-yt-panel">
+            <div class="analytics-kpis" id="analytics-yt-kpis"></div>
+            <div class="analytics-section-title">أداء أحدث المقاطع</div>
+            <div class="analytics-bars-list" id="analytics-yt-bars"></div>
+            <p class="analytics-meta-note" id="analytics-yt-meta"></p>
+          </div>
+
+          <div class="secret-tab-panel" id="analytics-kick-panel" hidden>
+            <div class="analytics-status-strip" id="analytics-kick-status">
+              <div class="analytics-status-left">
+                <span class="analytics-status-dot" aria-hidden="true"></span>
+                <span id="analytics-kick-status-text">جاري الفحص...</span>
+              </div>
+              <div class="analytics-status-actions">
+                <span class="analytics-source-pill" id="analytics-kick-source">Kick API</span>
+                <button type="button" class="analytics-refresh-btn" id="analytics-kick-refresh">
+                  تحديث ↻
+                </button>
+              </div>
+            </div>
+            <div class="analytics-kpis" id="analytics-kick-kpis"></div>
+            <div class="analytics-section-title">تحليل البثوث المسجلة (VODs)</div>
+            <div class="analytics-bars-list" id="analytics-kick-bars"></div>
+            <p class="analytics-meta-note" id="analytics-kick-clips"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <!-- Dedicated OBS Browser Source Widget (?obs=qr or ?obs=live) -->
     <aside class="obs-qr-widget" id="obs-qr-widget" aria-label="بطاقة QR للبث المباشر">
       <span class="obs-widget-brand ltr-inline" id="obs-widget-brand">BOD REAL // HUB</span>
@@ -1210,6 +1312,7 @@
 
     <script src="./data/latest-video.js" defer></script>
     <script src="./data/kick-status.js" defer></script>
+    <script src="./data/channel-stats.js" defer></script>
     <script src="./data/mascot-lines.js" defer></script>
     <script src="./scripts/config.js" defer></script>
     <script src="./scripts/audio.js" defer></script>
@@ -1217,6 +1320,7 @@
     <script src="./scripts/mascot.js" defer></script>
     <script src="./scripts/qr.js" defer></script>
     <script src="./scripts/kick.js" defer></script>
+    <script src="./scripts/analytics.js" defer></script>
     <script src="./scripts/easter-eggs.js" defer></script>
     <script src="./scripts/achievements.js" defer></script>
     <script src="./scripts/main.js" defer></script>
