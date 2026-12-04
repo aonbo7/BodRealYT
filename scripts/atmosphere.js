@@ -80,19 +80,19 @@
     }
 
     function buildParticles() {
-      const baseCount = Math.min(140, Math.max(52, Math.floor((width * height) / 16500)));
-      const mult = mode === "storm" ? 1.45 : 1;
+      const baseCount = Math.min(155, Math.max(58, Math.floor((width * height) / 15000)));
+      const mult = mode === "storm" ? 1.55 : 1;
       const count = Math.floor(baseCount * mult);
 
       drops = Array.from({ length: count }, () => {
-        const depth = 0.55 + Math.random() * 0.7;
+        const depth = 0.55 + Math.random() * 0.72;
         return {
           x: Math.random() * (width + 120),
           y: Math.random() * height,
           depth: depth,
-          len: (mode === "storm" ? 18 + Math.random() * 22 : 12 + Math.random() * 17) * depth,
-          speed: (mode === "storm" ? 12 + Math.random() * 7 : 8 + Math.random() * 5) * depth,
-          alpha: (mode === "storm" ? 0.14 + Math.random() * 0.24 : 0.09 + Math.random() * 0.18) * Math.min(depth, 1.1),
+          len: (mode === "storm" ? 20 + Math.random() * 24 : 13 + Math.random() * 18) * depth,
+          speed: (mode === "storm" ? 13 + Math.random() * 7 : 8.5 + Math.random() * 5) * depth,
+          alpha: (mode === "storm" ? 0.2 + Math.random() * 0.24 : 0.13 + Math.random() * 0.2) * Math.min(depth, 1.15),
           hitY: height * (0.78 + Math.random() * 0.19),
         };
       });
@@ -220,7 +220,7 @@
 
     function drawRainOrMotes(now) {
       if (mode === "rain" || mode === "storm") {
-        const slant = mode === "storm" ? 0.21 : 0.14;
+        const slant = mode === "storm" ? 0.24 : 0.14;
         const lampZoneX = width * 0.72;
         const lampZoneY = height * 0.56;
         ctx.lineCap = "round";
@@ -463,6 +463,18 @@
       }
     }
 
+    function renderCanvasFrame(now) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      if (specialEffect) {
+        drawSpecialWorld(now);
+      } else {
+        drawRainOrMotes(now);
+      }
+      drawBolt();
+      drawSparks();
+    }
+
     function tick(now) {
       if (document.hidden || (reducedMotion.matches && !bolt && sparks.length === 0)) {
         rafId = null;
@@ -474,16 +486,7 @@
         ufoShip = null;
       }
 
-      if (ctx) {
-        ctx.clearRect(0, 0, width, height);
-        if (specialEffect) {
-          drawSpecialWorld(now);
-        } else {
-          drawRainOrMotes(now);
-        }
-        drawBolt();
-        drawSparks();
-      }
+      renderCanvasFrame(now);
 
       if (scenePhoto && !reducedMotion.matches) {
         currentPx += (targetPx - currentPx) * 0.08;
@@ -496,7 +499,11 @@
     }
 
     function start() {
-      if (rafId !== null || document.hidden || (reducedMotion.matches && !bolt && sparks.length === 0)) return;
+      if (reducedMotion.matches && !bolt && sparks.length === 0) {
+        renderCanvasFrame(getNow());
+        return;
+      }
+      if (rafId !== null || document.hidden) return;
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -509,7 +516,7 @@
 
     function setMode(nextMode) {
       const allowed = nextMode === "storm" || nextMode === "calm" ? nextMode : "rain";
-      mode = reducedMotion.matches ? "calm" : allowed;
+      mode = allowed;
       splashes = [];
       buildParticles();
       if (mode === "storm") {
@@ -537,7 +544,8 @@
     });
 
     const onReducedMotionChange = () => {
-      if (reducedMotion.matches) setMode("calm");
+      if (reducedMotion.matches) stop();
+      start();
     };
     if (typeof reducedMotion.addEventListener === "function") {
       reducedMotion.addEventListener("change", onReducedMotionChange);

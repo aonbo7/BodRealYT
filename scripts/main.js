@@ -1255,8 +1255,13 @@
 
     const seenWeatherModes = new Set();
     const applyWeatherMode = (nextMode, announce) => {
+      if (announce) {
+        window.clearTimeout(stationModeTimer);
+        resetSpecialStationMode();
+      }
       const actual = atmosphere.setMode(nextMode);
       seenWeatherModes.add(actual);
+      document.documentElement.dataset.weather = actual;
       safeSetStorage(STORAGE_WEATHER_KEY, actual);
       audio.setWeatherMode(actual);
 
@@ -1282,12 +1287,19 @@
       }
     };
 
-    applyWeatherMode(safeGetStorage(STORAGE_WEATHER_KEY) || "rain", false);
+    const defaultWeather = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "calm" : "rain";
+    applyWeatherMode(safeGetStorage(STORAGE_WEATHER_KEY) || defaultWeather, false);
 
     weatherBtns.forEach((btn) => {
       btn.addEventListener("click", () => {
         const target = btn.getAttribute("data-weather");
-        if (target === atmosphere.getMode()) return;
+        const hasSpecialMode = BODY_WORLD_CLASSES.some((cls) => document.body.classList.contains(cls));
+        if (target === atmosphere.getMode() && !hasSpecialMode) {
+          if (target === "storm") {
+            atmosphere.triggerLightning();
+          }
+          return;
+        }
         applyWeatherMode(target, true);
       });
     });
