@@ -1,0 +1,61 @@
+name: Validate Static Site
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check JavaScript syntax & static assets
+        run: |
+          node -e '
+            const fs = require("fs");
+            const path = require("path");
+            const { execFileSync } = require("child_process");
+
+            const jsFiles = [];
+            function walk(dir) {
+              for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+                if (entry.name.startsWith(".")) continue;
+                const full = path.join(dir, entry.name);
+                if (entry.isDirectory()) walk(full);
+                else if (entry.name.endsWith(".js")) jsFiles.push(full);
+              }
+            }
+            walk(".");
+            for (const f of jsFiles) {
+              execFileSync(process.execPath, ["--check", f], { stdio: "inherit" });
+            }
+
+            const manifest = JSON.parse(fs.readFileSync("manifest.webmanifest", "utf8"));
+            if (!manifest.name || !Array.isArray(manifest.icons)) {
+              throw new Error("Invalid manifest.webmanifest");
+            }
+
+            const html = fs.readFileSync("index.html", "utf8");
+            const refs = Array.from(html.matchAll(/(?:src|href)="\.\/([^"?#]+)"/g)).map((m) => m[1]);
+            for (const rel of refs) {
+              if (!fs.existsSync(rel)) {
+                throw new Error("Missing referenced asset in index.html: " + rel);
+              }
+            }
+
+            for (const icon of manifest.icons) {
+              const rel = icon.src.replace(/^\.\//, "");
+              if (!fs.existsSync(rel)) {
+                throw new Error("Missing icon in manifest.webmanifest: " + rel);
+              }
+            }
+
+            if (!fs.existsSync(".nojekyll") || !fs.existsSync("404.html")) {
+              throw new Error("Missing GitHub Pages .nojekyll or 404.html");
+            }
+            console.log("Validated", jsFiles.length, "JS files and", refs.length, "index.html asset links.");
+          '

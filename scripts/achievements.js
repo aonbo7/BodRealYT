@@ -101,10 +101,13 @@
     const onUnlock = options.onUnlock;
     const onSystemActivated = options.onSystemActivated;
 
+    const validIds = new Set(ACHIEVEMENTS.map((a) => a.id));
     let unlockedIds = [];
     try {
       const saved = JSON.parse(localStorage.getItem(storageKey) || "[]");
-      if (Array.isArray(saved)) unlockedIds = saved;
+      if (Array.isArray(saved)) {
+        unlockedIds = Array.from(new Set(saved.filter((id) => validIds.has(id))));
+      }
     } catch (_) {}
 
     let systemUnlocked = unlockedIds.length > 0;

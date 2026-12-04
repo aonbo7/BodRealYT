@@ -112,6 +112,10 @@
     let hoverNoticedOnce = false;
     let isChargedReady = false;
     let suppressNextClick = false;
+    let suppressTimer = null;
+    let isPartying = false;
+    let lastFlipAt = 0;
+    let lastTapAt = 0;
     let kickLiveInfo = null;
 
     function pickInteractiveLine() {
@@ -389,12 +393,18 @@
     }
 
     function setPartyMode(active) {
-      if (!triggerEl || reducedMotion.matches) return;
-      triggerEl.classList.toggle("is-partying", Boolean(active));
-      if (active) {
+      const next = Boolean(active);
+      if (!triggerEl || reducedMotion.matches) {
+        isPartying = false;
+        return;
+      }
+      triggerEl.classList.toggle("is-partying", next);
+      if (next) {
+        isPartying = true;
         setExpression("hyped", 9500);
         setProp("notes", 9500);
-      } else {
+      } else if (isPartying) {
+        isPartying = false;
         setExpression("neutral");
         setProp(persistentProp);
       }
@@ -443,9 +453,18 @@
       if (line) speak(line, 3000, { stateLabel: "HYPED!" });
     }
 
+    function suppressClickBriefly() {
+      suppressNextClick = true;
+      window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 160);
+    }
+
     function hopAndQuip() {
       if (suppressNextClick) {
         suppressNextClick = false;
+        window.clearTimeout(suppressTimer);
         return;
       }
 
@@ -500,20 +519,36 @@
       }, 450);
     }
 
-    function releaseHoldCharge() {
+    function releaseHoldCharge(e) {
       if (!triggerEl) return;
       window.clearTimeout(chargeHoldTimer);
-      if (!isChargedReady) return;
-      isChargedReady = false;
-      triggerEl.classList.remove("is-charging");
-      suppressNextClick = true;
-      resetIdleAutonomy();
-      celebrate("charge", "شحنتني بطاقة ١٠٠٪! خلنا نولّعها في المحطة! 🔋⚡");
-      if (typeof onComboMilestone === "function") onComboMilestone("charge");
+      if (isChargedReady) {
+        isChargedReady = false;
+        triggerEl.classList.remove("is-charging");
+        suppressClickBriefly();
+        resetIdleAutonomy();
+        celebrate("charge", "شحنتني بطاقة ١٠٠٪! خلنا نولّعها في المحطة! 🔋⚡");
+        if (typeof onComboMilestone === "function") onComboMilestone("charge");
+        return;
+      }
+      if (e && (e.pointerType === "touch" || e.type === "touchend")) {
+        const now = Date.now();
+        if (lastTapAt && now - lastTapAt < 360) {
+          lastTapAt = 0;
+          suppressClickBriefly();
+          handleDoubleClick();
+        } else {
+          lastTapAt = now;
+        }
+      }
     }
 
     function handleDoubleClick() {
+      const now = Date.now();
+      if (now - lastFlipAt < 500) return;
+      lastFlipAt = now;
       suppressNextClick = false;
+      window.clearTimeout(suppressTimer);
       resetIdleAutonomy();
       playMove("flip", "شقلبة بود الأسطورية! 10/10 🤸✨", "360° 🤸", "amber", "FLIP!", "wink");
       if (typeof onComboMilestone === "function") onComboMilestone("flip");
@@ -536,6 +571,7 @@
         triggerEl.addEventListener("pointercancel", () => {
           window.clearTimeout(chargeHoldTimer);
           isChargedReady = false;
+          lastTapAt = 0;
           triggerEl.classList.remove("is-charging");
           setExpression("neutral");
           setProp(persistentProp);

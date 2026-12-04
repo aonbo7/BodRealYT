@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BOD // 404 — المحطة غير موجودة | Bod Real</title>
+    <meta name="theme-color" content="#050d16" />
+    <meta name="robots" content="noindex" />
+    <style>
+      :root {
+        --bg: #050d16;
+        --glass: rgba(10, 22, 36, 0.92);
+        --text: #f4f1eb;
+        --muted: #b9cde1;
+        --amber: #f0b142;
+        --cyan: #4cc9f0;
+        --border: rgba(154, 184, 212, 0.28);
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        font-family: "IBM Plex Sans Arabic", "Segoe UI", Tahoma, system-ui, sans-serif;
+        color: var(--text);
+        background:
+          radial-gradient(circle at 80% 20%, rgba(240, 177, 66, 0.14), transparent 50%),
+          radial-gradient(circle at 20% 80%, rgba(76, 201, 240, 0.12), transparent 52%),
+          var(--bg);
+      }
+      .card {
+        width: min(100%, 480px);
+        padding: 28px 24px;
+        border-radius: 12px;
+        background: var(--glass);
+        border: 1px solid var(--border);
+        box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
+        text-align: center;
+      }
+      .badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 4px;
+        border: 1px solid rgba(240, 177, 66, 0.55);
+        background: rgba(240, 177, 66, 0.12);
+        color: var(--amber);
+        font-family: ui-monospace, monospace;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        direction: ltr;
+      }
+      h1 {
+        margin: 14px 0 8px;
+        font-size: 1.4rem;
+      }
+      p {
+        margin: 0 0 20px;
+        font-size: 0.94rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 42px;
+        padding: 0 18px;
+        border-radius: 6px;
+        font-size: 0.9rem;
+        font-weight: 700;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: rgba(5, 12, 20, 0.8);
+      }
+      .btn--primary {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: #07111b;
+      }
+      .btn:hover {
+        border-color: var(--cyan);
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <span class="badge" id="status-badge">BOD // 404</span>
+      <h1 id="page-title">شكلك ركبت الباص الغلط!</h1>
+      <p id="page-desc">
+        هذه الوجهة غير موجودة في محطة بود ريل، بس تقدر ترجع للمحطة الرئيسية وتلاقي كل الروابط الرسمية هناك.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary" id="home-link" href="./">العودة لمحطة Bod Real</a>
+        <a class="btn" href="https://www.youtube.com/@BodRealYT">قناة YouTube</a>
+        <a class="btn" href="https://kick.com/bodrealyt">بث Kick</a>
+      </div>
+    </main>
+    <script>
+      (function () {
+        var path = window.location.pathname || "/";
+        var isProjectSubpath = /^\/BodRealYT(\/|$)/i.test(path);
+        var base = isProjectSubpath ? "/BodRealYT/" : "/";
+        var homeLink = document.getElementById("home-link");
+        if (homeLink) homeLink.setAttribute("href", base);
+
+        var slug = path.replace(/^\/BodRealYT/i, "").replace(/^\/+|\/+$/g, "").toLowerCase();
+        var redirects = {
+          yt: "https://www.youtube.com/@BodRealYT",
+          youtube: "https://www.youtube.com/@BodRealYT",
+          kick: "https://kick.com/bodrealyt",
+          live: "https://kick.com/bodrealyt",
+          tiktok: "https://www.tiktok.com/@BodRealYT",
+          tt: "https://www.tiktok.com/@BodRealYT",
+          ig: "https://www.instagram.com/BodRealYT/",
+          instagram: "https://www.instagram.com/BodRealYT/",
+          x: "https://x.com/BodRealYT",
+          twitter: "https://x.com/BodRealYT",
+          qr: base + "?modal=qr",
+          obs: base + "?obs=qr",
+          secrets: base + "?modal=secrets",
+          storm: base + "?weather=storm",
+        };
+
+        var target = redirects[slug];
+        if (target) {
+          document.getElementById("status-badge").textContent = "BOD // REDIRECT";
+          document.getElementById("page-title").textContent = "جاري تحويلك للوجهة...";
+          document.getElementById("page-desc").textContent = "تم التعرف على اختصار المحطة (" + slug + ") — يتم نقلك الآن.";
+          if (homeLink) {
+            homeLink.setAttribute("href", target);
+            homeLink.textContent = "الانتقال الآن";
+          }
+          window.location.replace(target);
+        }
+      })();
+    </script>
+  </body>
+</html>

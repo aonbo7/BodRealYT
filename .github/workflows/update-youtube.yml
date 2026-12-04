@@ -1,6 +1,12 @@
 name: Update Latest YouTube Video
 
 on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "data/**"
+      - "README.md"
   schedule:
     - cron: "0 */3 * * *"
   workflow_dispatch:
@@ -12,8 +18,8 @@ jobs:
   sync-youtube:
     runs-on: ubuntu-latest
     env:
-      # اختياري: ضع Channel ID مباشرة (UC...) لتجاوز خطوة استخراج المعرّف من الصفحة
-      YOUTUBE_CHANNEL_ID: ""
+      # القناة الرسمية @BodRealYT
+      YOUTUBE_CHANNEL_ID: "UCBRLwqlfEMgp8jjArgL8dkw"
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -58,15 +64,27 @@ jobs:
                   .replace(/&lt;/g, "<")
                   .replace(/&gt;/g, ">")
                   .replace(/&quot;/g, "\"")
-                  .replace(/&#39;/g, "\x27");
+                  .replace(/&#39;/g, "\x27")
+                  .replace(/&#(\d+);/g, (_, dec) => String.fromCodePoint(Number(dec)))
+                  .replace(/&#x([0-9a-fA-F]+);/g, (_, hex) => String.fromCodePoint(parseInt(hex, 16)));
 
-              const parsed = entries
+              async function pickBestThumb(videoId) {
+                const hd = "https://i.ytimg.com/vi/" + videoId + "/maxresdefault.jpg";
+                try {
+                  const head = await fetch(hd, { method: "HEAD" });
+                  if (head && head.ok) return hd;
+                } catch (_) {}
+                return "https://i.ytimg.com/vi/" + videoId + "/hqdefault.jpg";
+              }
+
+              const rawParsed = entries
                 .map((m) => {
                   const entry = m[1];
                   const vidMatch = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
                   const titleMatch = entry.match(/<title>([^<]+)<\/title>/);
                   const pubMatch = entry.match(/<published>([^<]+)<\/published>/);
                   const linkMatch = entry.match(/<link[^>]+href="([^"]+)"/);
+                  const viewsMatch = entry.match(/<media:statistics[^>]+views="(\d+)"/);
                   if (!vidMatch || !titleMatch) return null;
 
                   const videoId = vidMatch[1];
@@ -77,11 +95,18 @@ jobs:
                     title: decodeXml(titleMatch[1]),
                     publishedAt: pubMatch ? pubMatch[1] : "",
                     url: rawLink || ("https://www.youtube.com/watch?v=" + videoId),
-                    thumbnail: "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg",
+                    views: viewsMatch ? Number(viewsMatch[1]) : null,
                     isShort,
                   };
                 })
                 .filter(Boolean);
+
+              const parsed = await Promise.all(
+                rawParsed.map(async (item) => ({
+                  ...item,
+                  thumbnail: await pickBestThumb(item.videoId),
+                }))
+              );
 
               if (parsed.length === 0) {
                 process.exit(0);
@@ -89,14 +114,16 @@ jobs:
 
               // تفضيل أحدث فيديو طويل كعرض رئيسي إن وجد
               const featured = parsed.find((item) => !item.isShort) || parsed[0];
+              const recentPool = [featured, ...parsed.filter((item) => item.videoId !== featured.videoId)].slice(0, 3);
               const payload = {
                 videoId: featured.videoId,
                 title: featured.title,
                 publishedAt: featured.publishedAt,
                 url: featured.url,
                 thumbnail: featured.thumbnail,
+                views: featured.views,
                 isShort: featured.isShort,
-                recent: parsed.slice(0, 3),
+                recent: recentPool,
               };
 
               const out =

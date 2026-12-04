@@ -591,6 +591,7 @@ body.is-overdrive .hud-station-code {
   border-radius: 2px;
   font-size: 0.76rem;
   font-weight: 600;
+  white-space: nowrap;
   color: var(--text-muted);
   transition: background-color var(--dur-fast), color var(--dur-fast);
 }
@@ -2657,6 +2658,45 @@ body.is-blackout-mode .lamp-glow {
   color: var(--text-inverse);
 }
 
+.qr-obs-tools {
+  width: 100%;
+  margin-top: 2px;
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.qr-obs-tools-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.qr-obs-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.qr-obs-btn {
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--radius-xs);
+  border: 1px solid rgba(76, 201, 240, 0.32);
+  background: rgba(76, 201, 240, 0.08);
+  color: var(--accent-cyan);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: background-color var(--dur-fast), border-color var(--dur-fast);
+}
+
+.qr-obs-btn:hover {
+  background: rgba(76, 201, 240, 0.18);
+  border-color: var(--accent-cyan);
+}
+
 /* Theater Modal Body */
 .theater-body {
   padding: var(--space-4);
@@ -2762,6 +2802,50 @@ body.is-blackout-mode .lamp-glow {
   font-size: 0.8rem;
   font-weight: 700;
   color: var(--accent-amber);
+}
+
+.secret-command-form {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.secret-command-input {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-inset);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: 0.84rem;
+}
+
+.secret-command-input::placeholder {
+  color: var(--text-muted);
+}
+
+.secret-command-input:focus {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 1px;
+}
+
+.secret-command-btn {
+  flex-shrink: 0;
+  min-height: 38px;
+  padding: 0 16px;
+  border-radius: var(--radius-xs);
+  background: var(--accent-amber);
+  color: var(--text-inverse);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: filter var(--dur-fast);
+}
+
+.secret-command-btn:hover {
+  filter: brightness(1.06);
 }
 
 .secret-grid {
@@ -2993,12 +3077,58 @@ body.is-obs-mode .obs-qr-widget {
   flex-direction: column;
   align-items: center;
   gap: 10px;
+  max-width: 320px;
   padding: 16px 18px;
   border-radius: var(--radius-md);
   background: rgba(7, 16, 26, 0.92);
   border: 2px solid var(--accent-amber);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
   text-align: center;
+}
+
+body.is-obs-mode .obs-qr-widget.is-kick-live {
+  border-color: var(--accent-kick);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65), 0 0 26px rgba(83, 252, 24, 0.24);
+}
+
+.obs-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+body.is-obs-mode .obs-qr-widget.is-kick-live .obs-live-badge {
+  border-color: rgba(83, 252, 24, 0.7);
+  background: rgba(83, 252, 24, 0.16);
+  color: var(--accent-kick);
+}
+
+.obs-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-cyan);
+}
+
+body.is-obs-mode .obs-qr-widget.is-kick-live .obs-live-dot {
+  background: var(--accent-kick);
+  box-shadow: 0 0 10px var(--accent-kick);
+  animation: liveDotPulse 1.3s ease-in-out infinite;
+}
+
+.obs-widget-sub {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+  unicode-bidi: plaintext;
 }
 
 .obs-widget-brand {
@@ -3165,14 +3295,27 @@ body.is-obs-mode .obs-qr-widget {
     flex: 1;
     justify-content: center;
     padding: 0 6px;
+    font-size: 0.72rem;
   }
 
   .sound-control-group {
     justify-self: end;
+    flex-wrap: wrap;
+    justify-content: flex-end;
   }
 
   .sound-volume-wrap {
-    display: none !important;
+    height: 30px;
+    padding: 0 5px;
+  }
+
+  .sound-volume-slider {
+    width: 44px;
+  }
+
+  .hud-btn {
+    padding: 0 9px;
+    white-space: nowrap;
   }
 
   .hud-dock-actions {
@@ -3236,7 +3379,8 @@ body.is-obs-mode .obs-qr-widget {
 
   .quick-socials {
     gap: 5px;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 
   .quick-social-link {

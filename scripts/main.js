@@ -78,13 +78,21 @@
     return parsed.toLocaleDateString("ar");
   }
 
+  function formatCompactNumber(num) {
+    if (typeof num !== "number" || !Number.isFinite(num)) return "";
+    try {
+      return new Intl.NumberFormat("en-US").format(num);
+    } catch (_) {
+      return String(num);
+    }
+  }
+
   function getCleanStationUrl(fallbackUrl) {
     const href = window.location.href;
     if (!href.startsWith("http")) return fallbackUrl;
     try {
       const u = new URL(href);
-      u.searchParams.delete("obs");
-      u.searchParams.delete("kick");
+      ["obs", "kick", "target", "modal", "weather", "egg"].forEach((k) => u.searchParams.delete(k));
       return u.toString();
     } catch (_) {
       return href;
@@ -93,13 +101,71 @@
 
   function initOBSWidgetMode(config) {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("obs") !== "qr") return false;
+    const obsMode = params.get("obs");
+    if (obsMode !== "qr" && obsMode !== "live") return false;
+
     document.body.classList.add("is-obs-mode");
+    const widgetEl = document.getElementById("obs-qr-widget");
     const obsCanvas = document.getElementById("obs-qr-canvas");
+    const brandEl = document.getElementById("obs-widget-brand");
+    const labelEl = document.getElementById("obs-widget-label");
+    const subEl = document.getElementById("obs-widget-sub");
+    const liveBadge = document.getElementById("obs-live-badge");
+    const liveStatusText = document.getElementById("obs-live-status-text");
+
+    const targetKey = (params.get("target") || "page").toLowerCase();
+    const route = targetKey !== "page" && config.routes ? config.routes[targetKey] : null;
+    const stationFallback = config.profile.stationUrl || "https://aonbo7.github.io/BodRealYT/";
+    const targetUrl = route && route.url ? route.url : getCleanStationUrl(stationFallback);
+
+    if (brandEl && route) {
+      brandEl.textContent = "BOD REAL // " + route.title.toUpperCase();
+    }
+    if (labelEl) {
+      labelEl.textContent = route ? ("امسح لفتح " + route.title) : "امسح الباركود لكل الروابط";
+    }
     if (obsCanvas && global.BodQR) {
-      const targetUrl = getCleanStationUrl(config.routes.youtube.url);
       global.BodQR.renderQRToCanvas(obsCanvas, targetUrl, { size: 220 });
     }
+
+    if (obsMode === "live" && liveBadge && global.BodKick) {
+      liveBadge.hidden = false;
+      const kickUrl = (config.routes.kick && config.routes.kick.url) || "https://kick.com/bodrealyt";
+      if (obsCanvas && global.BodQR && !route) {
+        global.BodQR.renderQRToCanvas(obsCanvas, kickUrl, { size: 220 });
+      }
+      const monitor = global.BodKick.createKickMonitor({
+        slug: "bodrealyt",
+        channelUrl: kickUrl,
+        pollIntervalMs: 45000,
+        onUpdate: function (state) {
+          const isLive = Boolean(state && state.isLive);
+          if (widgetEl) widgetEl.classList.toggle("is-kick-live", isLive);
+          if (liveStatusText) {
+            if (isLive) {
+              liveStatusText.textContent = state.viewers > 0
+                ? ("LIVE • " + formatCompactNumber(state.viewers))
+                : "LIVE ON KICK";
+            } else {
+              liveStatusText.textContent = "STANDBY • KICK";
+            }
+          }
+          if (labelEl) {
+            labelEl.textContent = isLive ? "شاهد البث المباشر الآن" : "kick.com/bodrealyt";
+          }
+          if (subEl) {
+            if (isLive && state.title) {
+              subEl.textContent = state.title;
+              subEl.hidden = false;
+            } else {
+              subEl.hidden = true;
+            }
+          }
+        },
+      });
+      monitor.start();
+    }
+
     return true;
   }
 
@@ -264,13 +330,13 @@
       }
     }
 
-    const viewerText = state.viewers > 0 ? (state.viewers + " مشاهد") : "LIVE";
+    const viewerText = state.viewers > 0 ? (formatCompactNumber(state.viewers) + " مشاهد") : "LIVE";
     if (viewersPill) {
       if (isKickLive) {
         viewersPill.textContent = state.viewers > 0 ? ("👁 " + viewerText) : "مباشر الآن";
         viewersPill.hidden = false;
       } else if (state.followersCount != null && state.followersCount > 0) {
-        viewersPill.textContent = state.followersCount + " متابع";
+        viewersPill.textContent = formatCompactNumber(state.followersCount) + " متابع";
         viewersPill.hidden = false;
       } else {
         viewersPill.hidden = true;
@@ -361,6 +427,8 @@
       btn.type = "button";
       btn.className = "qr-target-btn ltr-inline";
       btn.setAttribute("data-qr-target", "discord");
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", "false");
       btn.textContent = "Discord";
       qrTabs.appendChild(btn);
     }
@@ -423,6 +491,7 @@
       const ytCard = document.getElementById("yt-route-card");
       const ytImg = document.getElementById("yt-feature-img");
       const ytStatus = document.getElementById("yt-status-tag");
+      const ytViewsPill = document.getElementById("yt-views-pill");
       const ytDatePill = document.getElementById("yt-date-pill");
       const ytShortChip = document.getElementById("yt-short-chip");
       const ytPlayOverlay = document.getElementById("yt-play-overlay");
@@ -437,12 +506,23 @@
       if (ytPlayOverlay) ytPlayOverlay.hidden = false;
 
       if (ytImg && latest.thumbnail) {
+        ytImg.onerror = function () {
+          ytImg.onerror = null;
+          ytImg.setAttribute(
+            "src",
+            "https://i.ytimg.com/vi/" + encodeURIComponent(latest.videoId) + "/mqdefault.jpg"
+          );
+        };
         ytImg.setAttribute("src", latest.thumbnail);
         ytImg.setAttribute("alt", latest.title);
       }
       if (ytStatus) {
         ytStatus.textContent = "أحدث فيديو الآن";
         ytStatus.classList.add("is-latest");
+      }
+      if (ytViewsPill && typeof latest.views === "number" && latest.views > 0) {
+        ytViewsPill.textContent = "👁 " + formatCompactNumber(latest.views) + " مشاهدة";
+        ytViewsPill.hidden = false;
       }
       const relDate = formatRelativeArabicDate(latest.publishedAt);
       if (ytDatePill && relDate) {
@@ -465,6 +545,7 @@
       activateDiscordRoute(routes.discord);
     } else if (routes.discord) {
       setText("discord-notice-title", routes.discord.noticeTitle);
+      setText("discord-notice-detail", routes.discord.noticeDetail);
     }
   }
 
@@ -611,10 +692,13 @@
 
     // Easter Egg Archive & Achievement System (unlocks after 5 Easter Eggs)
     const eggCatalog = (global.BodEasterEggs && global.BodEasterEggs.list) || [];
+    const validEggIds = new Set(eggCatalog.map((e) => e.id));
     let discoveredEggs = [];
     try {
       const parsed = JSON.parse(safeGetStorage(STORAGE_EGGS_KEY) || "[]");
-      if (Array.isArray(parsed)) discoveredEggs = parsed;
+      if (Array.isArray(parsed)) {
+        discoveredEggs = Array.from(new Set(parsed.filter((id) => validEggIds.has(id))));
+      }
     } catch (_) {}
 
     const sessionFlags = { qrOpened: false, soundUsed: false, handleCopied: false };
@@ -1046,15 +1130,42 @@
       if (found) runEggObject(found);
     };
 
+    const secretCommandForm = document.getElementById("secret-command-form");
+    const secretCommandInput = document.getElementById("secret-command-input");
+
     const openSecretPass = (triggerEl, initialTab) => {
       if (!secretModal) return;
+      mascot.speak("هنا سجل الأسرار الـ " + eggCatalog.length + " والإنجازات! شف تقدمك 👀🎫", 2400);
       evaluateAchievements();
       setPassTab(initialTab || "secrets");
       renderSecretPass();
       modalCtrl.open(secretModal, secretClose, triggerEl);
       audio.playClickConfirm();
-      mascot.speak("هنا سجل الأسرار الـ " + eggCatalog.length + " والإنجازات! شف تقدمك 👀🎫", 2400);
     };
+
+    if (secretCommandForm && secretCommandInput) {
+      secretCommandForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const raw = secretCommandInput.value.trim();
+        if (!raw) return;
+        const matched = global.BodEasterEggs && typeof global.BodEasterEggs.findEggByCommand === "function"
+          ? global.BodEasterEggs.findEggByCommand(raw)
+          : null;
+
+        if (!matched) {
+          audio.playHoverTick();
+          showToast(toastEl, "ما تعرف هذا السر — جرّب: ufo, snow, matrix, moon, هلا");
+          return;
+        }
+        if (matched.action === "custom") {
+          showToast(toastEl, "هذا السر يتفعل بالتفاعل المباشر: " + matched.clue);
+          return;
+        }
+        secretCommandInput.value = "";
+        modalCtrl.close(secretModal);
+        window.setTimeout(() => runEggObject(matched), 190);
+      });
+    }
 
     if (tabBtnSecrets) tabBtnSecrets.addEventListener("click", () => setPassTab("secrets"));
     if (tabBtnAchievements) tabBtnAchievements.addEventListener("click", () => setPassTab("achievements"));
@@ -1338,12 +1449,15 @@
     const qrDownloadBtn = document.getElementById("qr-download-btn");
     const qrTargetTabs = document.getElementById("qr-target-tabs");
     const qrTransparentToggle = document.getElementById("qr-transparent-toggle");
+    const qrCopyObsQrBtn = document.getElementById("qr-copy-obs-qr");
+    const qrCopyObsLiveBtn = document.getElementById("qr-copy-obs-live");
+    const stationFallbackUrl = config.profile.stationUrl || "https://aonbo7.github.io/BodRealYT/";
     let activeQrTarget = "page";
 
     const getQRTargetInfo = (targetKey) => {
       if (targetKey === "page") {
         return {
-          url: getCleanStationUrl(config.routes.youtube.url),
+          url: getCleanStationUrl(stationFallbackUrl),
           subtitle: (config.profile.handle || "@BodRealYT") + " // JUST FOR FUN",
           footer: "امسح الباركود لفتح محطة الروابط",
         };
@@ -1366,10 +1480,42 @@
       if (qrUrlEl) qrUrlEl.textContent = info.url;
       if (qrTargetTabs) {
         qrTargetTabs.querySelectorAll("[data-qr-target]").forEach((btn) => {
-          btn.classList.toggle("is-active", btn.getAttribute("data-qr-target") === activeQrTarget);
+          const isMatch = btn.getAttribute("data-qr-target") === activeQrTarget;
+          btn.classList.toggle("is-active", isMatch);
+          btn.setAttribute("aria-selected", String(isMatch));
         });
       }
     };
+
+    if (qrCopyObsQrBtn) {
+      qrCopyObsQrBtn.addEventListener("click", async () => {
+        const base = getCleanStationUrl(stationFallbackUrl);
+        const sep = base.includes("?") ? "&" : "?";
+        const obsUrl = base + sep + "obs=qr" + (activeQrTarget !== "page" ? "&target=" + encodeURIComponent(activeQrTarget) : "");
+        try {
+          await copyText(obsUrl);
+          audio.playClickConfirm();
+          showToast(toastEl, "تم نسخ رابط OBS QR ✓");
+        } catch (_) {
+          showToast(toastEl, "تعذر النسخ التلقائي");
+        }
+      });
+    }
+
+    if (qrCopyObsLiveBtn) {
+      qrCopyObsLiveBtn.addEventListener("click", async () => {
+        const base = getCleanStationUrl(stationFallbackUrl);
+        const sep = base.includes("?") ? "&" : "?";
+        const obsUrl = base + sep + "obs=live";
+        try {
+          await copyText(obsUrl);
+          audio.playClickConfirm();
+          showToast(toastEl, "تم نسخ رابط ودجت OBS المباشر ✓");
+        } catch (_) {
+          showToast(toastEl, "تعذر النسخ التلقائي");
+        }
+      });
+    }
 
     const openQRModal = () => {
       if (!qrModal || !qrCanvas) return;
@@ -1556,6 +1702,33 @@
         applyWeatherMode("calm", true);
       }
     });
+
+    // URL Deep-Links (?weather=storm|rain|calm, ?egg=id, ?modal=qr|secrets)
+    try {
+      const urlParams = new URLSearchParams(window.location.search);
+      const qWeather = urlParams.get("weather");
+      if (qWeather === "rain" || qWeather === "storm" || qWeather === "calm") {
+        applyWeatherMode(qWeather, false);
+      }
+      const qEgg = urlParams.get("egg");
+      if (qEgg) {
+        const foundEgg = eggCatalog.find((e) => e.id === qEgg && e.action !== "custom");
+        if (foundEgg) {
+          window.setTimeout(() => runEggObject(foundEgg), 750);
+        }
+      }
+      const qModal = urlParams.get("modal");
+      if (qModal === "qr") {
+        window.setTimeout(openQRModal, 300);
+      } else if (qModal === "secrets") {
+        window.setTimeout(() => openSecretPass(secretTicketBtn, "secrets"), 300);
+      }
+    } catch (_) {}
+
+    // Register Service Worker on HTTP(S) / GitHub Pages for offline PWA support
+    if ("serviceWorker" in navigator && window.location.protocol.startsWith("http")) {
+      navigator.serviceWorker.register("./sw.js").catch(function () {});
+    }
   }
 
   if (document.readyState === "loading") {

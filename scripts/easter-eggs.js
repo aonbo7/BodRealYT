@@ -1,5 +1,5 @@
 /**
- * سجل ومحرّك الأسرار التفاعلية لمحطة Bod Real (34 سرًا عبر الكلمات، الخلفية، والشخصية)
+ * سجل ومحرّك الأسرار التفاعلية لمحطة Bod Real (35 سرًا عبر الكلمات، الخلفية، والشخصية)
  */
 (function (global) {
   const PHYSICAL_KEY_MAP = {
@@ -29,7 +29,7 @@
     { id: "earthquake", title: "🌍 هزة المحطة", clue: "اكتب quake أو shake أو زلزال", words: ["quake", "shake", "زلزال"], mode: { cls: "is-quake-mode", hud: "BOD // QUAKE!", move: "startle", face: "shock", prop: "sweat", badge: "💥", speech: "واااه!! مرت شاحنة عملاقة وهزّت المحطة كلها! 🌍💥", sfx: "thunder", duration: 3500 } },
     { id: "invert", title: "🌀 البُعد المقلوب", clue: "اكتب upside أو glitch أو void", words: ["upside", "glitch", "void", "مقلوب"], mode: { cls: "is-invert-mode", hud: "BOD // VOID", move: "glitch", face: "sus", badge: "🌀", speech: "وش صار بالألوان؟! دخلنا البُعد المقلوب 🌀👾", sfx: "matrix" } },
 
-    // Character, Typed Words & UI Secrets (20)
+    // Character, Typed Words & UI Secrets (21)
     { id: "overdrive", title: "⚡ وضع OVERDRIVE", clue: "اكتب bod أو fun أو كود كونامي ↑↑↓↓←→←→BA", words: ["bod", "fun"], konami: true, mode: { cls: "is-overdrive", hud: "BOD // OVERDRIVE", lightning: true, burst: true, vip: true, move: "vibe", face: "cool", prop: "sparks", badge: "⚡", speech: "كفووو! فتحت وضع البث السري (OVERDRIVE) — يا أسطورة! 🎮⚡", sfx: "fanfare" } },
     { id: "vip", title: "🏆 هالة VIP الذهبية", clue: "اضغط على شخصية بود 10 مرات", action: "custom" },
     { id: "charge", title: "🔋 شحنة بود ١٠٠٪", clue: "اضغط مطوّلًا على شخصية بود حتى ينشحن", action: "custom" },
@@ -59,6 +59,50 @@
     "b", "a",
   ];
 
+  function normalizeCommandText(str) {
+    return String(str || "")
+      .toLowerCase()
+      .trim()
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/\s+/g, "");
+  }
+
+  function matchEggFromJoined(joined) {
+    const clean = normalizeCommandText(joined);
+    if (!clean) return null;
+    for (let i = 0; i < EGGS.length; i += 1) {
+      const words = EGGS[i].words;
+      if (!words) continue;
+      for (let w = 0; w < words.length; w += 1) {
+        const wordNorm = normalizeCommandText(words[w]);
+        if (clean.endsWith(wordNorm)) {
+          return EGGS[i];
+        }
+      }
+    }
+    return null;
+  }
+
+  function findEggByCommand(rawInput) {
+    const clean = normalizeCommandText(rawInput);
+    if (!clean) return null;
+    if (clean === "konami" || clean === "overdrive" || clean === "كونامي") {
+      return EGGS.find((e) => e.id === "overdrive") || null;
+    }
+    for (let i = 0; i < EGGS.length; i += 1) {
+      if (normalizeCommandText(EGGS[i].id) === clean) return EGGS[i];
+      const words = EGGS[i].words;
+      if (!words) continue;
+      for (let w = 0; w < words.length; w += 1) {
+        if (normalizeCommandText(words[w]) === clean) return EGGS[i];
+      }
+    }
+    return matchEggFromJoined(clean);
+  }
+
   function createKeyTracker(onMatchEgg) {
     const keyBuf = [];
     const physBuf = [];
@@ -75,17 +119,7 @@
         }
       }
 
-      const joined = buf.join("");
-      for (let i = 0; i < EGGS.length; i += 1) {
-        const words = EGGS[i].words;
-        if (!words) continue;
-        for (let w = 0; w < words.length; w += 1) {
-          if (joined.endsWith(words[w])) {
-            return EGGS[i];
-          }
-        }
-      }
-      return null;
+      return matchEggFromJoined(buf.join(""));
     }
 
     return function handleKeyEvent(e) {
@@ -108,5 +142,6 @@
   global.BodEasterEggs = {
     list: EGGS,
     createKeyTracker: createKeyTracker,
+    findEggByCommand: findEggByCommand,
   };
 })(window);

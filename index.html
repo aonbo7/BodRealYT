@@ -9,28 +9,58 @@
       content="عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا — JUST FOR FUN"
     />
     <meta name="theme-color" content="#050d16" />
+    <link rel="canonical" href="https://aonbo7.github.io/BodRealYT/" />
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_AR" />
+    <meta property="og:site_name" content="Bod Real // HUB" />
     <meta property="og:url" content="https://aonbo7.github.io/BodRealYT/" />
     <meta property="og:title" content="Bod Real | بود ريل — JUST FOR FUN" />
     <meta
       property="og:description"
       content="عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا"
     />
-    <meta property="og:image" content="https://aonbo7.github.io/BodRealYT/assets/banner-strip.jpg" />
+    <meta property="og:image" content="https://aonbo7.github.io/BodRealYT/assets/og-card.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Bod Real — JUST FOR FUN" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://aonbo7.github.io/BodRealYT/" />
     <meta name="twitter:title" content="Bod Real | بود ريل" />
     <meta
       name="twitter:description"
       content="عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا"
     />
-    <meta name="twitter:image" content="https://aonbo7.github.io/BodRealYT/assets/banner-strip.jpg" />
+    <meta name="twitter:image" content="https://aonbo7.github.io/BodRealYT/assets/og-card.jpg" />
 
     <link rel="icon" type="image/png" href="./assets/favicon.png" />
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="preload" as="image" href="./assets/bod-idle.png" />
     <link rel="preload" as="image" href="./assets/bus-stop-bg.jpg" />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Bod Real",
+          "alternateName": ["بود ريل", "@BodRealYT"],
+          "description": "عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا",
+          "url": "https://aonbo7.github.io/BodRealYT/",
+          "image": "https://aonbo7.github.io/BodRealYT/assets/avatar.png",
+          "sameAs": [
+            "https://www.youtube.com/@BodRealYT",
+            "https://kick.com/bodrealyt",
+            "https://www.tiktok.com/@BodRealYT",
+            "https://www.instagram.com/BodRealYT/",
+            "https://x.com/BodRealYT"
+          ]
+        }
+      }
+    </script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -377,6 +407,7 @@
                         <rect x="177" y="144" width="24" height="5" fill="#282929" />
                       </g>
                       <g class="face-layer face-mouth-layer face-shock-mouth">
+                        <rect x="122" y="196" width="60" height="30" fill="#e5a872" />
                         <rect x="142" y="202" width="22" height="20" fill="#501919" />
                         <rect x="148" y="208" width="10" height="8" fill="#7c2828" />
                       </g>
@@ -637,6 +668,7 @@
             <div class="hero-meta-rail">
               <span class="route-code ltr-inline">RT-01 // MAIN CHANNEL</span>
               <div class="feature-meta-right">
+                <span class="feature-date-pill" id="yt-views-pill" hidden></span>
                 <span class="feature-date-pill" id="yt-date-pill" hidden></span>
                 <span class="feature-status-tag" id="yt-status-tag">المنصة الرئيسية</span>
               </div>
@@ -738,6 +770,9 @@
                 id="kick-live-img"
                 src="./assets/banner-strip.jpg"
                 alt="بث بود المباشر على Kick"
+                width="1600"
+                height="900"
+                decoding="async"
               />
               <div class="kick-live-overlay">
                 <span class="kick-live-pill">
@@ -964,12 +999,12 @@
 
         <div class="qr-modal-body">
           <div class="qr-target-tabs" id="qr-target-tabs" role="tablist" aria-label="اختر رابط الباركود">
-            <button type="button" class="qr-target-btn is-active" data-qr-target="page">المحطة</button>
-            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="youtube">YouTube</button>
-            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="kick">Kick</button>
-            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="tiktok">TikTok</button>
-            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="instagram">Instagram</button>
-            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="x">X</button>
+            <button type="button" class="qr-target-btn is-active" data-qr-target="page" role="tab" aria-selected="true">المحطة</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="youtube" role="tab" aria-selected="false">YouTube</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="kick" role="tab" aria-selected="false">Kick</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="tiktok" role="tab" aria-selected="false">TikTok</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="instagram" role="tab" aria-selected="false">Instagram</button>
+            <button type="button" class="qr-target-btn ltr-inline" data-qr-target="x" role="tab" aria-selected="false">X</button>
           </div>
 
           <div class="qr-canvas-frame">
@@ -992,6 +1027,13 @@
             <button type="button" class="qr-action-btn qr-action-btn--primary" id="qr-download-btn">
               تحميل للبث PNG
             </button>
+          </div>
+          <div class="qr-obs-tools" id="qr-obs-tools">
+            <span class="qr-obs-tools-label">روابط Browser Source لبرنامج OBS:</span>
+            <div class="qr-obs-btns">
+              <button type="button" class="qr-obs-btn" id="qr-copy-obs-qr">نسخ ودجت QR</button>
+              <button type="button" class="qr-obs-btn" id="qr-copy-obs-live">نسخ ودجت البث المباشر</button>
+            </div>
           </div>
         </div>
       </div>
@@ -1098,6 +1140,19 @@
               <span class="ltr-inline" id="secret-lines-stat">LINES: 0</span>
               <span class="ltr-inline" id="secret-clicks-stat">BOD TAPS: 0</span>
             </div>
+            <form class="secret-command-form" id="secret-command-form">
+              <input
+                type="text"
+                class="secret-command-input"
+                id="secret-command-input"
+                placeholder="اكتب سرًا (مثال: ufo أو matrix أو moon أو هلا)..."
+                autocomplete="off"
+                autocapitalize="none"
+                spellcheck="false"
+                aria-label="إدخال كود سري لتشغيل الأسرار على الجوال والكمبيوتر"
+              />
+              <button type="submit" class="secret-command-btn">تفعيل</button>
+            </form>
             <div class="secret-grid" id="secret-grid"></div>
             <p class="secret-all-banner" id="secret-all-banner" hidden>
               👑 أسطورة! اكتشفت كل أسرار محطة بود بالكامل!
@@ -1127,13 +1182,18 @@
       </div>
     </div>
 
-    <!-- Dedicated OBS Browser Source Widget (?obs=qr) -->
+    <!-- Dedicated OBS Browser Source Widget (?obs=qr or ?obs=live) -->
     <aside class="obs-qr-widget" id="obs-qr-widget" aria-label="بطاقة QR للبث المباشر">
-      <span class="obs-widget-brand ltr-inline">BOD REAL // HUB</span>
+      <span class="obs-widget-brand ltr-inline" id="obs-widget-brand">BOD REAL // HUB</span>
+      <div class="obs-live-badge" id="obs-live-badge" hidden>
+        <span class="obs-live-dot" aria-hidden="true"></span>
+        <span id="obs-live-status-text">STANDBY</span>
+      </div>
       <div class="obs-widget-canvas-wrap">
         <canvas id="obs-qr-canvas" width="210" height="210"></canvas>
       </div>
-      <span class="obs-widget-label">امسح الباركود لكل الروابط</span>
+      <span class="obs-widget-label" id="obs-widget-label">امسح الباركود لكل الروابط</span>
+      <span class="obs-widget-sub" id="obs-widget-sub" hidden></span>
     </aside>
 
     <div class="achievement-toast" id="achievement-toast" role="status" aria-live="polite">

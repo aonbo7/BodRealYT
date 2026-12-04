@@ -152,13 +152,13 @@
       const gain = audioCtx.createGain();
       osc.type = type || "triangle";
       osc.frequency.setValueAtTime(freq, startAt);
-      if (endFreq) osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
+      if (endFreq && endFreq > 0) osc.frequency.exponentialRampToValueAtTime(endFreq, startAt + duration);
 
       gain.gain.setValueAtTime(0.0001, startAt);
       gain.gain.linearRampToValueAtTime(volume, startAt + 0.01);
       gain.gain.exponentialRampToValueAtTime(0.0001, startAt + duration);
 
-      src.connect(gain);
+      osc.connect(gain);
       gain.connect(masterGain);
       try {
         osc.start(startAt);
@@ -223,14 +223,14 @@
         gain.gain.linearRampToValueAtTime(0.24, now + 0.12);
         gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.5);
 
-      src.connect(lowpass);
-      lowpass.connect(gain);
-      gain.connect(masterGain);
-      try {
-        src.start(now);
-        src.stop(now + 1.6);
-      } catch (_) {}
-    },
+        src.connect(lowpass);
+        lowpass.connect(gain);
+        gain.connect(masterGain);
+        try {
+          src.start(now);
+          src.stop(now + 1.6);
+        } catch (_) {}
+      },
     };
   }
 

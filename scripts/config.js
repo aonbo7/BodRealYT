@@ -12,6 +12,7 @@ window.BOD_SITE_CONFIG = {
     bio: "عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا",
     avatarSrc: "./assets/avatar.png",
     bannerSrc: "./assets/banner-strip.jpg",
+    stationUrl: "https://aonbo7.github.io/BodRealYT/",
     stationCode: "BOD // HUB",
     streamPlatform: "kick",
     streamStatus: "standby", // "live" | "standby"
