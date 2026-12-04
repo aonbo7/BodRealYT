@@ -1,0 +1,121 @@
+name: Update Latest YouTube Video
+
+on:
+  schedule:
+    - cron: "0 */3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-youtube:
+    runs-on: ubuntu-latest
+    env:
+      # اختياري: ضع Channel ID مباشرة (UC...) لتجاوز خطوة استخراج المعرّف من الصفحة
+      YOUTUBE_CHANNEL_ID: ""
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch latest videos from @BodRealYT
+        run: |
+          node -e '
+            const fs = require("fs");
+            (async () => {
+              let channelId = (process.env.YOUTUBE_CHANNEL_ID || "").trim();
+
+              if (!channelId) {
+                const handleUrl = "https://www.youtube.com/@BodRealYT";
+                const htmlRes = await fetch(handleUrl, {
+                  headers: { "User-Agent": "Mozilla/5.0" }
+                });
+                const html = await htmlRes.text();
+                const idMatch =
+                  html.match(/<meta itemprop="identifier" content="(UC[^"]+)"/) ||
+                  html.match(/"externalId":"(UC[^"]+)"/) ||
+                  html.match(/"channelId":"(UC[^"]+)"/);
+                if (!idMatch) {
+                  console.log("Could not resolve channel ID; skipping update.");
+                  process.exit(0);
+                }
+                channelId = idMatch[1];
+              }
+
+              const rssRes = await fetch(
+                "https://www.youtube.com/feeds/videos.xml?channel_id=" + channelId
+              );
+              const xml = await rssRes.text();
+              const entries = Array.from(xml.matchAll(/<entry>([\s\S]*?)<\/entry>/g)).slice(0, 6);
+              if (entries.length === 0) {
+                console.log("No video entries found in RSS.");
+                process.exit(0);
+              }
+
+              const decodeXml = (s) =>
+                s
+                  .replace(/&amp;/g, "&")
+                  .replace(/&lt;/g, "<")
+                  .replace(/&gt;/g, ">")
+                  .replace(/&quot;/g, "\"")
+                  .replace(/&#39;/g, "\x27");
+
+              const parsed = entries
+                .map((m) => {
+                  const entry = m[1];
+                  const vidMatch = entry.match(/<yt:videoId>([^<]+)<\/yt:videoId>/);
+                  const titleMatch = entry.match(/<title>([^<]+)<\/title>/);
+                  const pubMatch = entry.match(/<published>([^<]+)<\/published>/);
+                  const linkMatch = entry.match(/<link[^>]+href="([^"]+)"/);
+                  if (!vidMatch || !titleMatch) return null;
+
+                  const videoId = vidMatch[1];
+                  const rawLink = linkMatch ? linkMatch[1] : "";
+                  const isShort = /\/shorts\//.test(rawLink);
+                  return {
+                    videoId,
+                    title: decodeXml(titleMatch[1]),
+                    publishedAt: pubMatch ? pubMatch[1] : "",
+                    url: rawLink || ("https://www.youtube.com/watch?v=" + videoId),
+                    thumbnail: "https://i.ytimg.com/vi/" + videoId + "/mqdefault.jpg",
+                    isShort,
+                  };
+                })
+                .filter(Boolean);
+
+              if (parsed.length === 0) {
+                process.exit(0);
+              }
+
+              // تفضيل أحدث فيديو طويل كعرض رئيسي إن وجد
+              const featured = parsed.find((item) => !item.isShort) || parsed[0];
+              const payload = {
+                videoId: featured.videoId,
+                title: featured.title,
+                publishedAt: featured.publishedAt,
+                url: featured.url,
+                thumbnail: featured.thumbnail,
+                isShort: featured.isShort,
+                recent: parsed.slice(0, 3),
+              };
+
+              const out =
+                "window.BOD_LATEST_VIDEO = " +
+                JSON.stringify(payload, null, 2) +
+                ";\n";
+              fs.writeFileSync("data/latest-video.js", out, "utf8");
+              console.log("Updated latest-video.js:", payload.videoId, payload.title);
+            })();
+          '
+
+      - name: Commit updated video feed if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/latest-video.js
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update latest YouTube video"
+            git push
+          else
+            echo "No changes to commit."
+          fi

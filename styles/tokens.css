@@ -1,0 +1,93 @@
+:root {
+  /* Typography */
+  --font-ar: "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-display: "Chakra Petch", "IBM Plex Sans Arabic", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --container-max: 1200px;
+
+  /* Architectural Geometry */
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  /* Motion Curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.34, 1.4, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 300ms;
+
+  /* Midnight Bus Stop Palette */
+  --bg-canvas: #050d16;
+  --bg-surface: rgba(8, 18, 30, 0.84);
+  --bg-glass: rgba(9, 20, 32, 0.78);
+  --bg-glass-strong: rgba(10, 22, 36, 0.9);
+  --bg-glass-hover: rgba(16, 34, 53, 0.94);
+  --bg-inset: rgba(4, 10, 18, 0.8);
+
+  --text-primary: #f4f1eb;
+  --text-secondary: #b9cde1;
+  --text-muted: #7c97b1;
+  --text-inverse: #07111b;
+
+  --border-subtle: rgba(154, 184, 212, 0.17);
+  --border-strong: rgba(154, 184, 212, 0.36);
+  --border-amber: rgba(240, 177, 66, 0.58);
+
+  /* Brand & Platform Accents */
+  --accent-amber: #f0b142;
+  --accent-amber-soft: rgba(240, 177, 66, 0.15);
+  --accent-cyan: #4cc9f0;
+  --accent-cyan-soft: rgba(76, 201, 240, 0.16);
+  --accent-yt: #ff4d4d;
+  --accent-tiktok-cyan: #25f4ee;
+  --accent-tiktok-pink: #fe2c55;
+  --accent-ig: #f472b6;
+  --accent-ig-warm: #fb923c;
+  --accent-discord: #818cf8;
+  --status-live: #7ad65b;
+  --status-stream: #ff4d6d;
+
+  /* Time-of-Day Atmospheric Tint (set dynamically via data-period) */
+  --sky-tint-top: rgba(5, 13, 22, 0.54);
+  --sky-tint-mid: rgba(5, 13, 22, 0.26);
+  --sky-tint-bottom: rgba(4, 10, 18, 0.9);
+  --lamp-alpha: 0.28;
+
+  --shadow-kiosk: 0 30px 70px rgba(2, 7, 14, 0.74);
+  --shadow-float: 0 12px 32px rgba(2, 8, 15, 0.56);
+  --backdrop-blur: blur(16px);
+}
+
+/* Subtle Time-of-Day Mood Shifts */
+:root[data-period="morning"] {
+  --sky-tint-top: rgba(14, 34, 58, 0.42);
+  --sky-tint-mid: rgba(28, 56, 84, 0.2);
+  --lamp-alpha: 0.18;
+}
+
+:root[data-period="afternoon"] {
+  --sky-tint-top: rgba(12, 28, 46, 0.44);
+  --sky-tint-mid: rgba(16, 36, 56, 0.22);
+  --lamp-alpha: 0.2;
+}
+
+:root[data-period="evening"] {
+  --sky-tint-top: rgba(8, 16, 30, 0.5);
+  --sky-tint-mid: rgba(12, 22, 38, 0.26);
+  --lamp-alpha: 0.3;
+}
+
+:root[data-period="night"] {
+  --sky-tint-top: rgba(3, 8, 16, 0.62);
+  --sky-tint-mid: rgba(4, 11, 20, 0.34);
+  --lamp-alpha: 0.34;
+}
