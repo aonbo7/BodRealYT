@@ -13,6 +13,8 @@ window.BOD_LATEST_VIDEO = {
       "publishedAt": "2025-08-18T11:23:59+00:00",
       "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
       "views": 117,
+      "likes": 9,
+      "ratingAvg": 5,
       "isShort": false,
       "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg"
     },
@@ -22,6 +24,8 @@ window.BOD_LATEST_VIDEO = {
       "publishedAt": "2025-06-04T13:32:53+00:00",
       "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
       "views": 133,
+      "likes": 11,
+      "ratingAvg": 5,
       "isShort": false,
       "thumbnail": "https://i.ytimg.com/vi/gWg83yVU-jA/maxresdefault.jpg"
     }

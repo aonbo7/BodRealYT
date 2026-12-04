@@ -1,16 +1,15 @@
 /**
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
- * تتحدّث إحصائيات YouTube ونسخة Kick الاحتياطية عبر GitHub Actions، بينما تتحدّث بيانات Kick مباشرة في المتصفح.
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-04T14:43:00.000Z",
+  "updatedAt": "2026-12-04T17:16:49.551Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
     "subscribers": 30,
     "totalViews": 374,
     "videoCount": 3,
-    "joinedDate": "Mar 6, 2022",
+    "joinedDate": "Joined Mar 6, 2022",
     "source": "sync",
     "videos": [
       {
@@ -18,22 +17,22 @@ window.BOD_CHANNEL_STATS = {
         "title": "تحدي الايرون !",
         "publishedAt": "2025-08-18T11:23:59+00:00",
         "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-        "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg",
         "views": 117,
         "likes": 9,
         "ratingAvg": 5,
-        "isShort": false
+        "isShort": false,
+        "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg"
       },
       {
         "videoId": "gWg83yVU-jA",
         "title": "العاب الإندي",
         "publishedAt": "2025-06-04T13:32:53+00:00",
         "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-        "thumbnail": "https://i.ytimg.com/vi/gWg83yVU-jA/maxresdefault.jpg",
         "views": 133,
         "likes": 11,
         "ratingAvg": 5,
-        "isShort": false
+        "isShort": false,
+        "thumbnail": "https://i.ytimg.com/vi/gWg83yVU-jA/maxresdefault.jpg"
       }
     ]
   },
