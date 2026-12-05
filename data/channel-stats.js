@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-04T22:26:06.933Z",
+  "updatedAt": "2026-12-05T07:15:06.646Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -17,8 +17,8 @@ window.BOD_CHANNEL_STATS = {
         "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
         "publishedAt": "2026-12-04T21:00:44+00:00",
         "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-        "views": 467,
-        "likes": 1,
+        "views": 1085,
+        "likes": 2,
         "ratingAvg": 5,
         "isShort": true,
         "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
