@@ -19,26 +19,26 @@ window.BOD_LATEST_VIDEO = {
       "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg"
     },
     {
+      "videoId": "QlgKAdpb8qE",
+      "title": "بدال ما نلعب صرنا قرود 😂😂 حياكم الرابط في البايو #fypシ #live #fyp #gaming #kick #streamer #famous",
+      "publishedAt": "2026-12-05T12:27:32+00:00",
+      "url": "https://www.youtube.com/shorts/QlgKAdpb8qE",
+      "views": 697,
+      "likes": 3,
+      "ratingAvg": 5,
+      "isShort": true,
+      "thumbnail": "https://i.ytimg.com/vi/QlgKAdpb8qE/maxresdefault.jpg"
+    },
+    {
       "videoId": "fe84kFU0cjQ",
       "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
       "publishedAt": "2026-12-04T21:00:44+00:00",
       "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-      "views": 1085,
+      "views": 1103,
       "likes": 2,
       "ratingAvg": 5,
       "isShort": true,
       "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
-    },
-    {
-      "videoId": "gWg83yVU-jA",
-      "title": "العاب الإندي",
-      "publishedAt": "2025-06-04T13:32:53+00:00",
-      "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-      "views": 134,
-      "likes": 11,
-      "ratingAvg": 5,
-      "isShort": false,
-      "thumbnail": "https://i.ytimg.com/vi/gWg83yVU-jA/maxresdefault.jpg"
     }
   ]
 };
