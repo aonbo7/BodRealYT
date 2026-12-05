@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-05T17:52:44.503Z",
+  "updatedAt": "2026-12-05T23:56:55.888Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -17,7 +17,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "بدال ما نلعب صرنا قرود 😂😂 حياكم الرابط في البايو #fypシ #live #fyp #gaming #kick #streamer #famous",
         "publishedAt": "2026-12-05T12:27:32+00:00",
         "url": "https://www.youtube.com/shorts/QlgKAdpb8qE",
-        "views": 697,
+        "views": 1014,
         "likes": 3,
         "ratingAvg": 5,
         "isShort": true,
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
         "publishedAt": "2026-12-04T21:00:44+00:00",
         "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-        "views": 1103,
+        "views": 1106,
         "likes": 2,
         "ratingAvg": 5,
         "isShort": true,
@@ -67,8 +67,8 @@ window.BOD_CHANNEL_STATS = {
         "id": 142117437,
         "title": "راجو جاي يسولف و يلعب",
         "createdAt": "2026-12-05 16:37:33",
-        "durationMs": 0,
-        "views": 0,
+        "durationMs": 4935000,
+        "views": 28,
         "category": "Just Chatting"
       },
       {
