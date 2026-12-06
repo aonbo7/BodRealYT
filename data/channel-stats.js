@@ -2,16 +2,38 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-06T07:13:54.339Z",
+  "updatedAt": "2026-12-06T17:45:22.790Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
     "subscribers": 30,
-    "totalViews": 2373,
-    "videoCount": 4,
+    "totalViews": 2621,
+    "videoCount": 6,
     "joinedDate": "Joined Mar 6, 2022",
     "source": "sync",
     "videos": [
+      {
+        "videoId": "eDIHt3mfdXY",
+        "title": "كيف تنخرش من بوني - فناف",
+        "publishedAt": "2026-12-06T11:40:55+00:00",
+        "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
+        "views": 7,
+        "likes": 3,
+        "ratingAvg": 5,
+        "isShort": false,
+        "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
+      },
+      {
+        "videoId": "so0fvMEjNQE",
+        "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
+        "publishedAt": "2026-12-06T10:33:06+00:00",
+        "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
+        "views": 1013,
+        "likes": 12,
+        "ratingAvg": 5,
+        "isShort": true,
+        "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
+      },
       {
         "videoId": "QlgKAdpb8qE",
         "title": "بدال ما نلعب صرنا قرود 😂😂 حياكم الرابط في البايو #fypシ #live #fyp #gaming #kick #streamer #famous",
@@ -28,8 +50,8 @@ window.BOD_CHANNEL_STATS = {
         "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
         "publishedAt": "2026-12-04T21:00:44+00:00",
         "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-        "views": 1106,
-        "likes": 2,
+        "views": 1356,
+        "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
         "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"

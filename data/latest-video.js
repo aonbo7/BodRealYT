@@ -1,22 +1,33 @@
 window.BOD_LATEST_VIDEO = {
-  "videoId": "xAZAP-p03uc",
-  "title": "تحدي الايرون !",
-  "publishedAt": "2025-08-18T11:23:59+00:00",
-  "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-  "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg",
-  "views": 118,
+  "videoId": "eDIHt3mfdXY",
+  "title": "كيف تنخرش من بوني - فناف",
+  "publishedAt": "2026-12-06T11:40:55+00:00",
+  "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
+  "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
+  "views": 7,
   "isShort": false,
   "recent": [
     {
-      "videoId": "xAZAP-p03uc",
-      "title": "تحدي الايرون !",
-      "publishedAt": "2025-08-18T11:23:59+00:00",
-      "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-      "views": 118,
-      "likes": 9,
+      "videoId": "eDIHt3mfdXY",
+      "title": "كيف تنخرش من بوني - فناف",
+      "publishedAt": "2026-12-06T11:40:55+00:00",
+      "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
+      "views": 7,
+      "likes": 3,
       "ratingAvg": 5,
       "isShort": false,
-      "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
+    },
+    {
+      "videoId": "so0fvMEjNQE",
+      "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
+      "publishedAt": "2026-12-06T10:33:06+00:00",
+      "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
+      "views": 1013,
+      "likes": 12,
+      "ratingAvg": 5,
+      "isShort": true,
+      "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
     },
     {
       "videoId": "QlgKAdpb8qE",
@@ -28,17 +39,6 @@ window.BOD_LATEST_VIDEO = {
       "ratingAvg": 5,
       "isShort": true,
       "thumbnail": "https://i.ytimg.com/vi/QlgKAdpb8qE/maxresdefault.jpg"
-    },
-    {
-      "videoId": "fe84kFU0cjQ",
-      "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
-      "publishedAt": "2026-12-04T21:00:44+00:00",
-      "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-      "views": 1106,
-      "likes": 2,
-      "ratingAvg": 5,
-      "isShort": true,
-      "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
     }
   ]
 };
