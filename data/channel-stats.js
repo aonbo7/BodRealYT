@@ -2,12 +2,12 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-05T23:56:55.888Z",
+  "updatedAt": "2026-12-06T07:13:54.339Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
     "subscribers": 30,
-    "totalViews": 1360,
+    "totalViews": 2373,
     "videoCount": 4,
     "joinedDate": "Joined Mar 6, 2022",
     "source": "sync",
