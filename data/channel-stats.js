@@ -2,22 +2,33 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-07T00:02:34.358Z",
+  "updatedAt": "2026-12-07T13:00:14.764Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
     "subscribers": 32,
-    "totalViews": 2621,
-    "videoCount": 6,
+    "totalViews": 3761,
+    "videoCount": 7,
     "joinedDate": "Joined Mar 6, 2022",
     "source": "sync",
     "videos": [
+      {
+        "videoId": "z3gwGKSgxFY",
+        "title": "اليوم الاول بوني خرشني اكثر من الاول بس قلت عليه #games #live #kick #fnaf #fyp #fypシ #fypシ゚viral",
+        "publishedAt": "2026-12-07T11:48:26+00:00",
+        "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
+        "views": 318,
+        "likes": 4,
+        "ratingAvg": 5,
+        "isShort": true,
+        "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
+      },
       {
         "videoId": "eDIHt3mfdXY",
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 116,
+        "views": 159,
         "likes": 7,
         "ratingAvg": 5,
         "isShort": false,
@@ -28,7 +39,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-06T10:33:06+00:00",
         "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
-        "views": 1017,
+        "views": 1018,
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
@@ -40,7 +51,7 @@ window.BOD_CHANNEL_STATS = {
         "publishedAt": "2026-12-05T12:27:32+00:00",
         "url": "https://www.youtube.com/shorts/QlgKAdpb8qE",
         "views": 1014,
-        "likes": 3,
+        "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
         "thumbnail": "https://i.ytimg.com/vi/QlgKAdpb8qE/maxresdefault.jpg"
