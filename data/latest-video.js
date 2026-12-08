@@ -4,7 +4,7 @@ window.BOD_LATEST_VIDEO = {
   "publishedAt": "2026-12-06T11:40:55+00:00",
   "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
   "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
-  "views": 201,
+  "views": 216,
   "isShort": false,
   "recent": [
     {
@@ -12,7 +12,7 @@ window.BOD_LATEST_VIDEO = {
       "title": "كيف تنخرش من بوني - فناف",
       "publishedAt": "2026-12-06T11:40:55+00:00",
       "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-      "views": 201,
+      "views": 216,
       "likes": 7,
       "ratingAvg": 5,
       "isShort": false,
@@ -34,7 +34,7 @@ window.BOD_LATEST_VIDEO = {
       "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
       "publishedAt": "2026-12-06T10:33:06+00:00",
       "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
-      "views": 1018,
+      "views": 1140,
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,

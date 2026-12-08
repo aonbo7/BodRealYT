@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-08T04:11:35.583Z",
+  "updatedAt": "2026-12-08T18:00:23.557Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 201,
+        "views": 216,
         "likes": 7,
         "ratingAvg": 5,
         "isShort": false,
@@ -39,7 +39,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-06T10:33:06+00:00",
         "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
-        "views": 1018,
+        "views": 1140,
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
