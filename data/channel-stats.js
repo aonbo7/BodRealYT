@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-09T05:27:36.039Z",
+  "updatedAt": "2026-12-09T19:32:48.348Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -17,10 +17,12 @@ window.BOD_CHANNEL_STATS = {
         "title": "اليوم الاول بوني خرشني اكثر من الاول بس قلت عليه #games #live #kick #fnaf #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-07T11:48:26+00:00",
         "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
-        "views": 1000,
-        "likes": 10,
+        "views": 1049,
+        "likes": 11,
         "ratingAvg": 5,
         "isShort": true,
+        "durationSec": 16,
+        "durationLabel": "00:16",
         "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
       },
       {
@@ -28,8 +30,8 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 222,
-        "likes": 7,
+        "views": 237,
+        "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
         "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
@@ -39,7 +41,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-06T10:33:06+00:00",
         "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
-        "views": 1141,
+        "views": 1142,
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
@@ -50,10 +52,12 @@ window.BOD_CHANNEL_STATS = {
         "title": "بدال ما نلعب صرنا قرود 😂😂 حياكم الرابط في البايو #fypシ #live #fyp #gaming #kick #streamer #famous",
         "publishedAt": "2026-12-05T12:27:32+00:00",
         "url": "https://www.youtube.com/shorts/QlgKAdpb8qE",
-        "views": 1212,
+        "views": 1213,
         "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
+        "durationSec": 35,
+        "durationLabel": "00:35",
         "thumbnail": "https://i.ytimg.com/vi/QlgKAdpb8qE/maxresdefault.jpg"
       },
       {
@@ -65,6 +69,8 @@ window.BOD_CHANNEL_STATS = {
         "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
+        "durationSec": 23,
+        "durationLabel": "00:23",
         "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
       },
       {
@@ -109,14 +115,6 @@ window.BOD_CHANNEL_STATS = {
         "title": "شركة سام للنصب و الطبخ المحدودة",
         "createdAt": "2026-12-04 18:54:51",
         "durationMs": 5810000,
-        "views": 24,
-        "category": "Just Chatting"
-      },
-      {
-        "id": 141558210,
-        "title": "نلعب العاب و نسولف شوي",
-        "createdAt": "2026-12-02 17:23:16",
-        "durationMs": 9386000,
         "views": 24,
         "category": "Just Chatting"
       }
