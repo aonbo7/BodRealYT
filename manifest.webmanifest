@@ -1,0 +1,59 @@
+{
+  "name": "Bod Real | محطة القناة الرسمية",
+  "short_name": "Bod Real",
+  "description": "محطة بود ريل التفاعلية — كل روابط يوتيوب و Kick وتيك توك وإنستغرام وإكس في مكان واحد JUST FOR FUN.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b0d14",
+  "theme_color": "#0b0d14",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "بطاقة الزائر الرسمية",
+      "short_name": "بطاقة الزائر",
+      "url": "./?modal=ticket",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "تحليل القنوات",
+      "short_name": "التحليلات",
+      "url": "./?modal=analytics",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "أدوات QR والبث",
+      "short_name": "QR Studio",
+      "url": "./?modal=qr",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "تحدي رصيف بود",
+      "short_name": "اللعبة 404",
+      "url": "./?modal=game",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "سجل الأسرار",
+      "short_name": "الأسرار",
+      "url": "./?modal=secrets",
+      "icons": [{ "src": "./assets/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ]
+}

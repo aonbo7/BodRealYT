@@ -1,0 +1,32 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bodreal-chat-api",
+  "main": "cloudflare-worker.mjs",
+  "compatibility_date": "2026-12-07",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": true
+    }
+  },
+  "ai": {
+    "binding": "AI"
+  },
+  "kv_namespaces": [
+    {
+      "binding": "BOD_STORE",
+      "id": "7c7e4c9de2974671b8829722625372a9"
+    }
+  ],
+  "vars": {
+    "ALLOWED_ORIGIN": "https://aonbo7.github.io",
+    "CF_AI_MODEL": "@cf/google/gemma-4-26b-a4b-it",
+    "RATE_LIMIT_PER_MIN": "30"
+  }
+}

@@ -1,95 +1,109 @@
 :root {
   /* Typography */
-  --font-ar: "IBM Plex Sans Arabic", "Geeza Pro", "Segoe UI", Tahoma, system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-display: "Chakra Petch", "IBM Plex Sans Arabic", "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-ar: "Alexandria", "Geeza Pro", "Segoe UI", Tahoma, system-ui, -apple-system, sans-serif;
+  --font-display: "Changa", "Alexandria", "Segoe UI", sans-serif;
+  --font-pixel: "Handjet", "Changa", ui-monospace, monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-  /* Spacing */
-  --space-1: 0.25rem;
-  --space-2: 0.5rem;
-  --space-3: 0.75rem;
-  --space-4: 1rem;
-  --space-5: 1.25rem;
-  --space-6: 1.5rem;
-  --space-8: 2rem;
+  /* 4px Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
   --container-max: 1200px;
 
-  /* Architectural Geometry */
+  /* Nested Radii */
   --radius-xs: 4px;
   --radius-sm: 8px;
   --radius-md: 12px;
 
-  /* Motion Curves */
+  /* Motion (single ease-out curve) */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-snap: cubic-bezier(0.34, 1.4, 0.64, 1);
-  --dur-fast: 160ms;
-  --dur-mid: 300ms;
+  --dur-fast: 150ms;
+  --dur-mid: 240ms;
 
-  /* Midnight Bus Stop Palette */
-  --bg-canvas: #050d16;
-  --bg-surface: rgba(8, 18, 30, 0.84);
-  --bg-glass: rgba(9, 20, 32, 0.78);
-  --bg-glass-strong: rgba(10, 22, 36, 0.9);
-  --bg-glass-hover: rgba(16, 34, 53, 0.94);
-  --bg-inset: rgba(4, 10, 18, 0.8);
+  /* Ink Night Ramp (Bus Stop at Midnight) */
+  --bg-deep: #07080d;
+  --bg-canvas: #0b0d14;
+  --bg-surface: rgba(17, 20, 28, 0.94);
+  --bg-panel-glass: rgba(13, 16, 24, 0.84);
+  --bg-card: #11141c;
+  --bg-raised: #1a1e28;
+  --bg-inset: #090c12;
 
-  --text-primary: #f4f1eb;
-  --text-secondary: #b9cde1;
-  --text-muted: #7c97b1;
-  --text-inverse: #07111b;
+  --text-primary: #eef0f5;
+  --text-secondary: #a3a9b8;
+  --text-muted: #7a8296;
+  --text-inverse: #0b0d14;
 
-  --border-subtle: rgba(154, 184, 212, 0.17);
-  --border-strong: rgba(154, 184, 212, 0.36);
-  --border-amber: rgba(240, 177, 66, 0.58);
+  /* Quiet Hairlines */
+  --border-subtle: rgba(238, 240, 245, 0.08);
+  --border-strong: rgba(238, 240, 245, 0.16);
+  --border-amber: rgba(240, 177, 66, 0.36);
 
-  /* Brand & Platform Accents */
+  /* Single Primary Accent + Semantic Status Colors */
   --accent-amber: #f0b142;
-  --accent-amber-soft: rgba(240, 177, 66, 0.15);
+  --accent-amber-hover: #f5bf5b;
+  --accent-amber-soft: rgba(240, 177, 66, 0.12);
   --accent-cyan: #4cc9f0;
-  --accent-cyan-soft: rgba(76, 201, 240, 0.16);
-  --accent-yt: #ff4d4d;
-  --accent-tiktok-cyan: #25f4ee;
-  --accent-tiktok-pink: #fe2c55;
-  --accent-ig: #f472b6;
-  --accent-ig-warm: #fb923c;
-  --accent-discord: #818cf8;
-  --accent-kick: #53fc18;
-  --accent-kick-soft: rgba(83, 252, 24, 0.14);
-  --status-live: #7ad65b;
-  --status-stream: #ff4d6d;
+  --accent-cyan-soft: rgba(76, 201, 240, 0.14);
+  --border-cyan: rgba(76, 201, 240, 0.36);
+  --status-live: #4cc38a;
+  --status-live-soft: rgba(76, 195, 138, 0.14);
+  --status-stream: #e5484d;
+  --status-stream-soft: rgba(229, 72, 77, 0.14);
 
   /* Time-of-Day Atmospheric Tint (set dynamically via data-period) */
-  --sky-tint-top: rgba(5, 13, 22, 0.54);
-  --sky-tint-mid: rgba(5, 13, 22, 0.26);
-  --sky-tint-bottom: rgba(4, 10, 18, 0.9);
-  --lamp-alpha: 0.28;
+  --sky-tint-top: rgba(7, 8, 13, 0.44);
+  --sky-tint-mid: rgba(7, 8, 13, 0.24);
+  --sky-tint-bottom: rgba(7, 8, 13, 0.94);
+  --horizon-tint: rgba(240, 177, 66, 0.04);
+  --lamp-alpha: 0.24;
+  --scene-filter: none;
 
-  --shadow-kiosk: 0 30px 70px rgba(2, 7, 14, 0.74);
-  --shadow-float: 0 12px 32px rgba(2, 8, 15, 0.56);
-  --backdrop-blur: blur(16px);
+  /* Machined Depth (top edge sheen + soft contact shadow) */
+  --sheen-top: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --shadow-surface: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(4, 5, 9, 0.48);
+  --shadow-modal: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 24px 56px rgba(4, 5, 9, 0.78);
 }
 
-/* Subtle Time-of-Day Mood Shifts */
+/* Time-of-Day Atmospheric Mood Shifts */
 :root[data-period="morning"] {
-  --sky-tint-top: rgba(14, 34, 58, 0.42);
-  --sky-tint-mid: rgba(28, 56, 84, 0.2);
-  --lamp-alpha: 0.18;
+  --sky-tint-top: rgba(18, 32, 52, 0.36);
+  --sky-tint-mid: rgba(26, 44, 68, 0.18);
+  --sky-tint-bottom: rgba(7, 10, 18, 0.9);
+  --horizon-tint: rgba(245, 191, 91, 0.12);
+  --lamp-alpha: 0.12;
+  --scene-filter: brightness(1.08) saturate(1.06);
 }
 
 :root[data-period="afternoon"] {
-  --sky-tint-top: rgba(12, 28, 46, 0.44);
-  --sky-tint-mid: rgba(16, 36, 56, 0.22);
-  --lamp-alpha: 0.2;
+  --sky-tint-top: rgba(14, 24, 42, 0.38);
+  --sky-tint-mid: rgba(18, 32, 52, 0.2);
+  --sky-tint-bottom: rgba(7, 9, 15, 0.92);
+  --horizon-tint: rgba(148, 198, 238, 0.08);
+  --lamp-alpha: 0.14;
+  --scene-filter: brightness(1.04) contrast(1.02);
 }
 
 :root[data-period="evening"] {
-  --sky-tint-top: rgba(8, 16, 30, 0.5);
-  --sky-tint-mid: rgba(12, 22, 38, 0.26);
-  --lamp-alpha: 0.3;
+  --sky-tint-top: rgba(10, 12, 22, 0.44);
+  --sky-tint-mid: rgba(14, 16, 28, 0.24);
+  --sky-tint-bottom: rgba(7, 8, 13, 0.94);
+  --horizon-tint: rgba(240, 177, 66, 0.1);
+  --lamp-alpha: 0.24;
+  --scene-filter: saturate(1.06);
 }
 
 :root[data-period="night"] {
-  --sky-tint-top: rgba(3, 8, 16, 0.62);
-  --sky-tint-mid: rgba(4, 11, 20, 0.34);
-  --lamp-alpha: 0.34;
+  --sky-tint-top: rgba(5, 7, 12, 0.5);
+  --sky-tint-mid: rgba(7, 10, 17, 0.28);
+  --sky-tint-bottom: rgba(6, 7, 11, 0.96);
+  --horizon-tint: rgba(76, 201, 240, 0.04);
+  --lamp-alpha: 0.28;
+  --scene-filter: brightness(0.92) contrast(1.04);
 }

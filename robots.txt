@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://aonbo7.github.io/BodRealYT/sitemap.xml

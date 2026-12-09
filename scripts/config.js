@@ -9,14 +9,27 @@ window.BOD_SITE_CONFIG = {
     handle: "@BodRealYT",
     tagline: "JUST FOR FUN",
     role: "صانع محتوى • ستريمر",
-    bio: "عبدالله او بود صانع محتوى و ستريمر تقدر تشوف كل روابط تواصل الاجتماعي هنا",
+    bio: "عبدالله (بود) صانع محتوى وستريمر — جميع روابط التواصل والبث المباشر هنا",
     avatarSrc: "./assets/avatar.png",
     bannerSrc: "./assets/banner-strip.jpg",
-    stationCode: "BOD // HUB",
+    stationUrl: "https://aonbo7.github.io/BodRealYT/",
+    stationCode: "محطة بود",
     streamPlatform: "kick",
     streamStatus: "standby", // "live" | "standby"
     streamStatusText: "في انتظار البث القادم",
     streamUrl: "https://kick.com/bodrealyt",
+  },
+
+  schedule: {
+    timezoneOffsetHours: 3, // UTC+3 (توقيت السعودية)
+    label: "جدول المحطة الأسبوعي",
+    summary: "بثوث السوالف والقيمنق: السبت • الإثنين • الخميس — 9:00 م",
+    nextStreamIso: "", // اختياري: ضع تاريخ ISO محدد لتجاوز الجدول الأسبوعي مؤقتًا
+    slots: [
+      { day: 6, hour: 21, minute: 0, label: "السبت 9:00 م" },
+      { day: 1, hour: 21, minute: 0, label: "الإثنين 9:00 م" },
+      { day: 4, hour: 21, minute: 0, label: "الخميس 9:00 م" },
+    ],
   },
 
   routes: {
@@ -24,12 +37,12 @@ window.BOD_SITE_CONFIG = {
       id: "youtube",
       code: "RT-01",
       title: "BOD YT",
-      subtitle: "مقاطع، تحديات ووناسة JUST FOR FUN",
+      subtitle: "مقاطع وتحديات JUST FOR FUN",
       handle: "@BodRealYT",
       cta: "دخول القناة",
       url: "https://www.youtube.com/@BodRealYT",
       status: "active",
-      bodQuip: "حياك بيوتيوب! هنا المقاطع الرئيسية والتحديات والضحك.",
+      bodQuip: "حياك بيوتيوب — هنا المقاطع الرئيسية والتحديات والضحك",
     },
     kick: {
       id: "kick",
@@ -37,10 +50,11 @@ window.BOD_SITE_CONFIG = {
       title: "Kick",
       subtitle: "بثوث مباشرة وألعاب وسوالف مع الشات",
       handle: "bodrealyt",
-      cta: "دخول البث",
+      cta: "ادخل البث الآن",
+      offlineCta: "البث أوفلاين حاليًا",
       url: "https://kick.com/bodrealyt",
       status: "active",
-      bodQuip: "هنا بثوث Kick المباشرة! لما تشتغل الإشارة الخضراء يعني حنا لايف الآن 🟢🔥",
+      bodQuip: "هنا بثوث Kick المباشرة — أول ما تشتغل الإشارة الخضراء يتفعّل زر الدخول",
     },
     tiktok: {
       id: "tiktok",
@@ -51,7 +65,7 @@ window.BOD_SITE_CONFIG = {
       cta: "شاهد المقاطع",
       url: "https://www.tiktok.com/@BodRealYT",
       status: "active",
-      bodQuip: "تيك توك للمقاطع السريعة وأقوى لقطات الستريم!",
+      bodQuip: "تيك توك للمقاطع السريعة ولقطات البثوث",
     },
     instagram: {
       id: "instagram",
@@ -62,7 +76,7 @@ window.BOD_SITE_CONFIG = {
       cta: "متابعة",
       url: "https://www.instagram.com/BodRealYT/",
       status: "active",
-      bodQuip: "إنستغرام لليوميات والستوريات السريعة قبل الكل.",
+      bodQuip: "إنستغرام لليوميات والستوريات السريعة",
     },
     x: {
       id: "x",
@@ -73,21 +87,21 @@ window.BOD_SITE_CONFIG = {
       cta: "تواصل ومتابعة",
       url: "https://x.com/BodRealYT",
       status: "active",
-      bodQuip: "إكس للسوالف اليومية وتنبيهات البث المباشر أول بأول!",
+      bodQuip: "حساب X للسوالف اليومية وتنبيهات البث المباشر",
     },
     discord: {
       id: "discord",
       code: "RT-06",
       title: "Bod Community",
-      subtitle: "سيرفر المجتمع • Discord Server - Free to join",
+      subtitle: "سيرفر المجتمع على Discord",
       handle: "Discord",
       cta: "قريبًا",
       url: "", // ضع رابط الدعوة هنا عند الافتتاح وحوّل status إلى "active"
       status: "coming_soon",
       noticeTitle: "السيرفر قيد التجهيز حاليًا",
       noticeDetail:
-        "نجهز غرف المجتمع والفعاليات عشان تكون مرتبة من أول يوم. تابع X أو BOD YT لموعد الافتتاح الرسمي!",
-      bodQuip: "سيرفر الديسكورد قيد التجهيز حاليًا… قريبًا نفتح البوابة!",
+        "نجهز غرف المجتمع والفعاليات عشان تكون مرتبة من أول يوم. تابع X أو BOD YT لموعد الافتتاح الرسمي",
+      bodQuip: "سيرفر الديسكورد قيد التجهيز حاليًا، قريبًا نفتح البوابة",
     },
   },
 
@@ -98,19 +112,15 @@ window.BOD_SITE_CONFIG = {
       talk: "./assets/bod-talk.png",
       blinkTalk: "./assets/bod-blink-talk.png",
     },
-    defaultLine: "هلا والله! منور محطة بود — اختر وجهتك من لوحة الروابط.",
-    clickQuips: [
-      "أهلين! كل الروابط الرسمية قدامك — JUST FOR FUN ✦",
-      "لا تنسى تشيّك على BOD YT لو تحب المقاطع والضحك!",
-      "تقول الإشاعة إن اللي يضغط شعار BOD الكبير يطلع له باص آخر الليل 👀🚌",
-      "ننتظر الباص في المحطة… وحياك بأي وقت يا بعدي.",
-      "تعرف الكود السري القديم (↑↑↓↓←→←→BA) أو كلمة bod؟ جرّب تكتبها! 🎮",
-      "سيرفر الديسكورد في الطريق قريبًا، خلك قريب على X!",
-    ],
-    idleThoughts: [
-      "الجو بالمطر رايق اليوم… تحسود المحطة على الهدوء 🌧",
-      "ما أدري متى يوصل الباص، بس أهم شي إنك منورنا!",
-      "سر صغير: اضغط على شعار BOD أو جرّب تكتب bod بالكيبورد 👀",
-    ],
+    defaultLine: "حياك الله يا الغالي في محطة بود! اسألني عن الألعاب، بثوث Kick، أو قناة @BodRealYT وأبشر بعزك 🎮",
+  },
+
+  ai: {
+    enabled: true,
+    apiBase: "https://bodreal-chat-api.bodrealyt.workers.dev",
+    endpoint: "https://bodreal-chat-api.bodrealyt.workers.dev/chat",
+    localDevEndpoint: "http://127.0.0.1:8787/chat",
+    timeoutMs: 8000,
+    maxHistoryTurns: 4,
   },
 };

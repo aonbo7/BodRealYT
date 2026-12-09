@@ -1,7 +1,6 @@
 /**
  * محرك شخصية بود التفاعلية
- * - يدعم 1,998 جملة عربية فريدة بدون تكرار
- * - تعابير وجه بكسل متزامنة مع الشبكة الأصلية (happy, wink, shock, cool, sus, sleepy, love, hyped)
+ * - تعابير وجه بكسل متزامنة (happy, wink, shock, cool, sus, sleepy, love, hyped)
  * - تتبع البؤبؤ للمؤشر والبطاقات، إكسسوارات متحركة (تاج، نوتات، شرار، عرق، قلوب، Zzz)، و16 حركة جسدية
  */
 (function (global) {
@@ -45,25 +44,15 @@
   function getTimeAwareGreeting(hour) {
     const key = getTimePeriodKey(hour);
     if (key === "morning") {
-      return "صباح الخير! لسا المحطة هادية — اختر منصتك وحيّاك.";
+      return "صباح الخير، لسا المحطة هادية — اختر منصتك وحيّاك";
     }
     if (key === "afternoon") {
-      return "هلا والله! نهارك سعيد — كل روابط بود الرسمية جاهزة لك.";
+      return "هلا والله، نهارك سعيد — كل روابط بود الرسمية جاهزة لك";
     }
     if (key === "evening") {
-      return "مساء النور! منور محطة بود — شيك على يوتيوب وتيك توك.";
+      return "مساء النور، منور محطة بود — شيك على يوتيوب وتيك توك";
     }
-    return "أهلًا بسهرانين آخر الليل! منور المحطة — JUST FOR FUN ✦";
-  }
-
-  function shuffleArray(arr) {
-    for (let i = arr.length - 1; i > 0; i -= 1) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = arr[i];
-      arr[i] = arr[j];
-      arr[j] = tmp;
-    }
-    return arr;
+    return "أهلًا بسهرانين آخر الليل، منور المحطة";
   }
 
   function createMascot(options) {
@@ -83,12 +72,6 @@
     const sprites = config.sprites;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-    const linesBank = global.BodMascotLines || null;
-    const basePool = Array.from(
-      new Set([].concat(config.clickQuips || [], linesBank ? linesBank.all : []))
-    );
-    let deck = shuffleArray(basePool.slice());
-    let deckCursor = 0;
     const heardLines = new Set();
 
     let isBlinking = false;
@@ -112,46 +95,11 @@
     let hoverNoticedOnce = false;
     let isChargedReady = false;
     let suppressNextClick = false;
+    let suppressTimer = null;
+    let isPartying = false;
+    let lastFlipAt = 0;
+    let lastTapAt = 0;
     let kickLiveInfo = null;
-
-    function pickInteractiveLine() {
-      if (kickLiveInfo && kickLiveInfo.isLive && Math.random() < 0.28) {
-        const liveQuips = [
-          "البث شغّال الحين على Kick!! حيّاك الشات نلعب ونسولف 🟢🔥",
-          "لا يفوتك البث المباشر على kick.com/bodrealyt الحين!" + (kickLiveInfo.title ? " (" + kickLiveInfo.title + ")" : ""),
-          kickLiveInfo.viewers > 0
-            ? "في " + kickLiveInfo.viewers + " مشاهد في بث Kick الحين — انضم معنا! 🎮🟢"
-            : "الستريم مولّع على Kick! تعال خلنا نكمل السهرة هناك ⚡",
-        ];
-        return liveQuips[Math.floor(Math.random() * liveQuips.length)];
-      }
-
-      if (linesBank && linesBank.context && Math.random() < 0.18) {
-        const wMode = typeof getWeatherMode === "function" ? getWeatherMode() : "rain";
-        const pKey = getTimePeriodKey();
-        const candidates = [].concat(
-          linesBank.context[wMode] || [],
-          linesBank.context[pKey] || []
-        );
-        const fresh = candidates.filter((line) => !heardLines.has(line));
-        if (fresh.length > 0) {
-          return fresh[Math.floor(Math.random() * fresh.length)];
-        }
-      }
-
-      if (deck.length === 0) {
-        return config.defaultLine || "هلا والله! JUST FOR FUN ✦";
-      }
-
-      if (deckCursor >= deck.length) {
-        deck = shuffleArray(basePool.slice());
-        deckCursor = 0;
-      }
-
-      const nextLine = deck[deckCursor];
-      deckCursor += 1;
-      return nextLine;
-    }
 
     function syncSpriteSources() {
       const bindGroup = (els) => {
@@ -289,7 +237,7 @@
       if (faceName) setExpression(faceName, dur);
       if (propName) setProp(propName, dur);
       if (badgeText) spawnFloatBadge(badgeText, badgeVariant || "amber");
-      if (line) speak(line, dur, { stateLabel: stateLabel || "ACTION!" });
+      if (line) speak(line, dur, { stateLabel: stateLabel || "حركة" });
     }
 
     function resetIdleAutonomy() {
@@ -298,7 +246,6 @@
 
       idleTimer = window.setTimeout(() => {
         if (!document.hidden && !isSpeaking) {
-          const line = pickInteractiveLine();
           const pKey = getTimePeriodKey();
           triggerBlinkNow(true);
           if (pKey === "night" && Math.random() < 0.45) {
@@ -308,7 +255,6 @@
             setEyeGaze(-4, -1);
           }
           playAnimClass("is-peek-look", 1500);
-          speak(line, 3000, { silent: true, stateLabel: "THOUGHT" });
         }
         resetIdleAutonomy();
       }, 21000);
@@ -324,8 +270,8 @@
       if (speechBoxEl) speechBoxEl.classList.remove("is-speaking");
       if (speechStateEl) {
         speechStateEl.textContent = kickLiveInfo && kickLiveInfo.isLive
-          ? "LIVE • KICK"
-          : (vipUnlocked ? "VIP ★" : "STANDBY");
+          ? "مباشر • Kick"
+          : (vipUnlocked ? "VIP" : "متاح");
       }
       renderFrame();
     }
@@ -345,7 +291,14 @@
       const optionsObj = opts || {};
       if (line) {
         heardLines.add(line);
-        if (speechTextEl) speechTextEl.textContent = line;
+        if (speechTextEl) {
+          speechTextEl.textContent = line;
+          if (!reducedMotion.matches) {
+            speechTextEl.classList.remove("is-updating");
+            void speechTextEl.offsetWidth;
+            speechTextEl.classList.add("is-updating");
+          }
+        }
       }
 
       if (!optionsObj.silent && typeof onSpeak === "function") {
@@ -365,7 +318,7 @@
       isMouthOpen = true;
       if (spriteStackEl) spriteStackEl.classList.add("is-talking-bob");
       if (speechBoxEl) speechBoxEl.classList.add("is-speaking");
-      if (speechStateEl) speechStateEl.textContent = optionsObj.stateLabel || "TALKING";
+      if (speechStateEl) speechStateEl.textContent = optionsObj.stateLabel || "يتحدث";
       renderFrame();
 
       scheduleNextSyllable();
@@ -389,12 +342,18 @@
     }
 
     function setPartyMode(active) {
-      if (!triggerEl || reducedMotion.matches) return;
-      triggerEl.classList.toggle("is-partying", Boolean(active));
-      if (active) {
+      const next = Boolean(active);
+      if (!triggerEl || reducedMotion.matches) {
+        isPartying = false;
+        return;
+      }
+      triggerEl.classList.toggle("is-partying", next);
+      if (next) {
+        isPartying = true;
         setExpression("hyped", 9500);
         setProp("notes", 9500);
-      } else {
+      } else if (isPartying) {
+        isPartying = false;
         setExpression("neutral");
         setProp(persistentProp);
       }
@@ -413,7 +372,7 @@
       setProp("sweat", 1300);
       triggerBlinkNow(false);
       if (manual) {
-        spawnFloatBadge("⚡", "cyan");
+        spawnFloatBadge("برق", "amber");
       }
     }
 
@@ -423,29 +382,38 @@
         if (triggerEl) triggerEl.classList.add("is-vip-glow");
         setExpression("cool", 3600);
         setProp("sparks", 2400);
-        spawnFloatBadge("VIP ★", "gold");
+        spawnFloatBadge("VIP", "gold");
       } else if (kind === "bus") {
         setExpression("hyped", 2800);
-        spawnFloatBadge("🚌💨", "cyan");
+        spawnFloatBadge("BUS 404", "amber");
       } else if (kind === "charge") {
         setExpression("hyped", 3000);
         setProp("sparks", 2800);
-        spawnFloatBadge("100% ⚡", "gold");
+        spawnFloatBadge("100%", "gold");
       } else if (kind === "party") {
         setExpression("happy", 3000);
         setProp("notes", 3000);
-        spawnFloatBadge("🪩 GG!", "gold");
+        spawnFloatBadge("GG", "gold");
       } else {
         setExpression("happy", 2600);
-        spawnFloatBadge("JUST FOR FUN ✦", "gold");
+        spawnFloatBadge("BOD", "gold");
       }
       playAnimClass("is-vibing", 920);
-      if (line) speak(line, 3000, { stateLabel: "HYPED!" });
+      if (line) speak(line, 3000, { stateLabel: "متحمس" });
+    }
+
+    function suppressClickBriefly() {
+      suppressNextClick = true;
+      window.clearTimeout(suppressTimer);
+      suppressTimer = window.setTimeout(() => {
+        suppressNextClick = false;
+      }, 160);
     }
 
     function hopAndQuip() {
       if (suppressNextClick) {
         suppressNextClick = false;
+        window.clearTimeout(suppressTimer);
         return;
       }
 
@@ -456,34 +424,32 @@
       resetIdleAutonomy();
 
       if (totalClicks === 10 && !vipUnlocked) {
-        celebrate("vip", "وصلت ١٠ نقرات! فتحت هالة الـ VIP الذهبية في المحطة 🏆✨");
+        celebrate("vip", "وصلت 10 نقرات — فتحت هالة VIP الذهبية في المحطة");
         if (typeof onComboMilestone === "function") onComboMilestone("vip");
         return;
       }
 
       if (streakCount === 5) {
-        celebrate("vibe", "خلاص خلاص لا تدغدغني 😂 بس والله أحلى زائر بالمحطة!");
+        celebrate("vibe", "خلاص لا تدغدغني — حياك الله بالمحطة");
         if (typeof onComboMilestone === "function") onComboMilestone("combo");
         return;
       }
 
       if (streakCount >= 12) {
         streakCount = 0;
-        playMove("dizzy", "دوّختني من كثر الضغط يا أسطورة 😂😵‍💫", "DIZZY 😵‍💫", "cyan", "DIZZY!", "shock", "sweat");
+        playMove("dizzy", "دوّختني من كثر الضغط", "DIZZY", "amber", "دايخ", "shock", "sweat");
         if (typeof onComboMilestone === "function") onComboMilestone("dizzy");
         return;
       }
 
-      const badges = ["✦", "GG!", "+1 FUN", "⚡", "🔥", "😎"];
-      spawnFloatBadge(badges[totalClicks % badges.length], totalClicks % 2 === 0 ? "amber" : "cyan");
+      const badges = ["BOD", "GG", "+1", "404", "FUN"];
+      spawnFloatBadge(badges[totalClicks % badges.length], "amber");
       const move = CLICK_VARIETY_MOVES[totalClicks % CLICK_VARIETY_MOVES.length];
       const face = CLICK_VARIETY_FACES[totalClicks % CLICK_VARIETY_FACES.length];
       const moveSpec = MOVE_TO_CLASS[move];
       playAnimClass(moveSpec.cls, moveSpec.ms);
       setExpression(face, 2800);
       if (face === "love") setProp("heart", 2200);
-
-      speak(pickInteractiveLine(), 2900);
     }
 
     function startHoldCharge() {
@@ -495,32 +461,48 @@
         triggerEl.classList.add("is-charging");
         setExpression("hyped");
         setProp("sparks");
-        spawnFloatBadge("CHARGING...", "cyan");
-        if (speechStateEl) speechStateEl.textContent = "CHARGING";
+        spawnFloatBadge("شحن...", "amber");
+        if (speechStateEl) speechStateEl.textContent = "يشحن";
       }, 450);
     }
 
-    function releaseHoldCharge() {
+    function releaseHoldCharge(e) {
       if (!triggerEl) return;
       window.clearTimeout(chargeHoldTimer);
-      if (!isChargedReady) return;
-      isChargedReady = false;
-      triggerEl.classList.remove("is-charging");
-      suppressNextClick = true;
-      resetIdleAutonomy();
-      celebrate("charge", "شحنتني بطاقة ١٠٠٪! خلنا نولّعها في المحطة! 🔋⚡");
-      if (typeof onComboMilestone === "function") onComboMilestone("charge");
+      if (isChargedReady) {
+        isChargedReady = false;
+        triggerEl.classList.remove("is-charging");
+        suppressClickBriefly();
+        resetIdleAutonomy();
+        celebrate("charge", "شحنتني بطاقة 100% — جاهز في المحطة");
+        if (typeof onComboMilestone === "function") onComboMilestone("charge");
+        return;
+      }
+      if (e && (e.pointerType === "touch" || e.type === "touchend")) {
+        const now = Date.now();
+        if (lastTapAt && now - lastTapAt < 360) {
+          lastTapAt = 0;
+          suppressClickBriefly();
+          handleDoubleClick();
+        } else {
+          lastTapAt = now;
+        }
+      }
     }
 
     function handleDoubleClick() {
+      const now = Date.now();
+      if (now - lastFlipAt < 500) return;
+      lastFlipAt = now;
       suppressNextClick = false;
+      window.clearTimeout(suppressTimer);
       resetIdleAutonomy();
-      playMove("flip", "شقلبة بود الأسطورية! 10/10 🤸✨", "360° 🤸", "amber", "FLIP!", "wink");
+      playMove("flip", "شقلبة بود 360 درجة", "360°", "amber", "شقلبة", "wink");
       if (typeof onComboMilestone === "function") onComboMilestone("flip");
     }
 
     syncSpriteSources();
-    const initialGreeting = getTimeAwareGreeting();
+    const initialGreeting = (config && config.defaultLine) || getTimeAwareGreeting();
     heardLines.add(initialGreeting);
     if (speechTextEl) {
       speechTextEl.textContent = initialGreeting;
@@ -536,6 +518,7 @@
         triggerEl.addEventListener("pointercancel", () => {
           window.clearTimeout(chargeHoldTimer);
           isChargedReady = false;
+          lastTapAt = 0;
           triggerEl.classList.remove("is-charging");
           setExpression("neutral");
           setProp(persistentProp);
@@ -562,7 +545,7 @@
           if (hoverNoticedOnce || isSpeaking) return;
           hoverNoticedOnce = true;
           triggerBlinkNow(true);
-          playMove("peek", "أحس أحد يطالعني… 👀 جرب تضغط عليّ أو تظل ضاغط!", "👀", "cyan", null, "sus");
+          playMove("peek", null, "هنا", "amber", null, "sus");
         }, 1800);
       });
     }
@@ -596,16 +579,16 @@
       if (kickLiveInfo && justWentLive) {
         setExpression("hyped", 3800);
         setProp("sparks", 3400);
-        spawnFloatBadge("LIVE 🟢", "gold");
+        spawnFloatBadge("LIVE", "gold");
         playAnimClass("is-vibing", 920);
         speak(
-          "ولّعنا البث المباشر الآن على Kick!! تعالوا الشات 🔥🎮" +
+          "بدأ البث المباشر الآن على Kick — حياكم الشات" +
             (kickLiveInfo.title ? " — " + kickLiveInfo.title : ""),
           3600,
-          { stateLabel: "LIVE • KICK" }
+          { stateLabel: "مباشر • Kick" }
         );
       } else if (!isSpeaking && speechStateEl) {
-        speechStateEl.textContent = kickLiveInfo ? "LIVE • KICK" : (vipUnlocked ? "VIP ★" : "STANDBY");
+        speechStateEl.textContent = kickLiveInfo ? "مباشر • Kick" : (vipUnlocked ? "VIP" : "متاح");
       }
     }
 
@@ -629,7 +612,9 @@
       getTimePeriodLabel: getTimePeriodLabel,
       getTotalClicks: function () { return totalClicks; },
       getHeardCount: function () { return heardLines.size; },
-      getPoolSize: function () { return basePool.length; },
+      getPoolSize: function () {
+        return heardLines.size;
+      },
       isSpeaking: function () {
         return isSpeaking;
       },

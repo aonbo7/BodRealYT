@@ -22,7 +22,12 @@
     let drops = [];
     let splashes = [];
     let motes = [];
+    let mistBands = [];
+    let mistSpriteCanvas = null;
     let sparks = [];
+    let pointerX = -9999;
+    let pointerY = -9999;
+    let pointerActive = false;
     let matrixCols = [];
     let snowFlakes = [];
     let sakuraPetals = [];
@@ -80,19 +85,19 @@
     }
 
     function buildParticles() {
-      const baseCount = Math.min(140, Math.max(52, Math.floor((width * height) / 16500)));
-      const mult = mode === "storm" ? 1.45 : 1;
+      const baseCount = Math.min(155, Math.max(58, Math.floor((width * height) / 15000)));
+      const mult = mode === "storm" ? 1.55 : 1;
       const count = Math.floor(baseCount * mult);
 
       drops = Array.from({ length: count }, () => {
-        const depth = 0.55 + Math.random() * 0.7;
+        const depth = 0.55 + Math.random() * 0.72;
         return {
           x: Math.random() * (width + 120),
           y: Math.random() * height,
           depth: depth,
-          len: (mode === "storm" ? 18 + Math.random() * 22 : 12 + Math.random() * 17) * depth,
-          speed: (mode === "storm" ? 12 + Math.random() * 7 : 8 + Math.random() * 5) * depth,
-          alpha: (mode === "storm" ? 0.14 + Math.random() * 0.24 : 0.09 + Math.random() * 0.18) * Math.min(depth, 1.1),
+          len: (mode === "storm" ? 20 + Math.random() * 24 : 13 + Math.random() * 18) * depth,
+          speed: (mode === "storm" ? 13 + Math.random() * 7 : 8.5 + Math.random() * 5) * depth,
+          alpha: (mode === "storm" ? 0.2 + Math.random() * 0.24 : 0.13 + Math.random() * 0.2) * Math.min(depth, 1.15),
           hitY: height * (0.78 + Math.random() * 0.19),
         };
       });
@@ -105,6 +110,15 @@
         vy: -0.18 - Math.random() * 0.25,
         alpha: 0.16 + Math.random() * 0.36,
         amber: Math.random() > 0.35,
+      }));
+
+      mistBands = Array.from({ length: 4 }, (_, idx) => ({
+        x: (width / 4) * idx + Math.random() * 80,
+        y: height * (0.8 + (idx % 2) * 0.08),
+        rx: Math.max(180, width * 0.28),
+        ry: 28 + idx * 8,
+        vx: (idx % 2 === 0 ? 1 : -1) * (0.14 + idx * 0.04),
+        alpha: 0.032 + (idx % 2) * 0.014,
       }));
 
       buildSpecialPools();
@@ -155,9 +169,11 @@
     function pulseSceneFlash(ms) {
       if (flashEl) flashEl.classList.add("is-lit");
       if (sceneBackdrop) sceneBackdrop.classList.add("is-flashing");
+      document.body.classList.add("is-lightning-rim");
       window.setTimeout(() => {
         if (flashEl) flashEl.classList.remove("is-lit");
         if (sceneBackdrop) sceneBackdrop.classList.remove("is-flashing");
+        document.body.classList.remove("is-lightning-rim");
       }, ms);
     }
 
@@ -218,26 +234,72 @@
       start();
     }
 
+    function getMistSprite() {
+      if (mistSpriteCanvas) return mistSpriteCanvas;
+      const off = document.createElement("canvas");
+      off.width = 256;
+      off.height = 128;
+      const octx = off.getContext("2d");
+      if (octx) {
+        const grad = octx.createRadialGradient(128, 64, 8, 128, 64, 124);
+        grad.addColorStop(0, "rgba(164, 206, 240, 1)");
+        grad.addColorStop(1, "rgba(164, 206, 240, 0)");
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, 256, 128);
+      }
+      mistSpriteCanvas = off;
+      return mistSpriteCanvas;
+    }
+
+    function drawMist() {
+      if (!ctx || mistBands.length === 0) return;
+      const sprite = getMistSprite();
+      ctx.save();
+      for (let i = 0; i < mistBands.length; i += 1) {
+        const mb = mistBands[i];
+        ctx.globalAlpha = mb.alpha;
+        ctx.drawImage(sprite, mb.x - mb.rx, mb.y - mb.ry, mb.rx * 2, mb.ry * 2);
+
+        mb.x += mb.vx;
+        if (mb.vx > 0 && mb.x - mb.rx > width) mb.x = -mb.rx;
+        else if (mb.vx < 0 && mb.x + mb.rx < 0) mb.x = width + mb.rx;
+      }
+      ctx.restore();
+    }
+
     function drawRainOrMotes(now) {
+      drawMist();
       if (mode === "rain" || mode === "storm") {
-        const slant = mode === "storm" ? 0.21 : 0.14;
+        const slant = mode === "storm" ? 0.24 : 0.14;
         const lampZoneX = width * 0.72;
         const lampZoneY = height * 0.56;
         ctx.lineCap = "round";
 
         for (let i = 0; i < drops.length; i += 1) {
           const d = drops[i];
+          let deflectX = 0;
+          let nearPointer = false;
+          if (pointerActive) {
+            const dx = d.x - pointerX;
+            const dy = d.y - pointerY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 11000 && distSq > 1) {
+              const force = (1 - Math.sqrt(distSq) / 105) * 4.5;
+              deflectX = dx >= 0 ? force : -force;
+              nearPointer = true;
+            }
+          }
           const nearLamp = d.x > lampZoneX && d.y < lampZoneY;
-          ctx.strokeStyle = nearLamp
-            ? "rgba(248, 208, 132, " + (d.alpha * 1.15).toFixed(3) + ")"
+          ctx.strokeStyle = nearLamp || nearPointer
+            ? "rgba(248, 208, 132, " + Math.min(0.75, d.alpha * (nearPointer ? 1.45 : 1.15)).toFixed(3) + ")"
             : "rgba(182, 224, 252, " + d.alpha.toFixed(3) + ")";
           ctx.lineWidth = (mode === "storm" ? 1.25 : 1.0) * Math.min(d.depth, 1.15);
           ctx.beginPath();
           ctx.moveTo(d.x, d.y);
-          ctx.lineTo(d.x - d.len * slant, d.y + d.len);
+          ctx.lineTo(d.x - d.len * slant + deflectX, d.y + d.len);
           ctx.stroke();
 
-          d.x -= d.speed * slant;
+          d.x -= d.speed * slant - deflectX * 0.28;
           d.y += d.speed;
 
           if (d.y >= d.hitY || d.x < -30) {
@@ -268,6 +330,16 @@
       } else {
         for (let i = 0; i < motes.length; i += 1) {
           const m = motes[i];
+          if (pointerActive) {
+            const dx = m.x - pointerX;
+            const dy = m.y - pointerY;
+            const distSq = dx * dx + dy * dy;
+            if (distSq < 12000 && distSq > 1) {
+              const dist = Math.sqrt(distSq);
+              m.x += (dx / dist) * 0.65;
+              m.y += (dy / dist) * 0.65;
+            }
+          }
           ctx.fillStyle = m.amber
             ? "rgba(240, 177, 66, " + m.alpha.toFixed(3) + ")"
             : "rgba(176, 220, 250, " + (m.alpha * 0.7).toFixed(3) + ")";
@@ -289,7 +361,7 @@
       if (specialEffect === "matrix") {
         const glyphs = "01BOD✦⚡404";
         ctx.save();
-        ctx.font = '600 13px "IBM Plex Mono", monospace';
+        ctx.font = '600 13px "JetBrains Mono", monospace';
         for (let i = 0; i < matrixCols.length; i += 1) {
           const col = matrixCols[i];
           const ch = glyphs[(i + Math.floor(col.y / 18)) % glyphs.length];
@@ -463,6 +535,18 @@
       }
     }
 
+    function renderCanvasFrame(now) {
+      if (!ctx) return;
+      ctx.clearRect(0, 0, width, height);
+      if (specialEffect) {
+        drawSpecialWorld(now);
+      } else {
+        drawRainOrMotes(now);
+      }
+      drawBolt();
+      drawSparks();
+    }
+
     function tick(now) {
       if (document.hidden || (reducedMotion.matches && !bolt && sparks.length === 0)) {
         rafId = null;
@@ -474,16 +558,7 @@
         ufoShip = null;
       }
 
-      if (ctx) {
-        ctx.clearRect(0, 0, width, height);
-        if (specialEffect) {
-          drawSpecialWorld(now);
-        } else {
-          drawRainOrMotes(now);
-        }
-        drawBolt();
-        drawSparks();
-      }
+      renderCanvasFrame(now);
 
       if (scenePhoto && !reducedMotion.matches) {
         currentPx += (targetPx - currentPx) * 0.08;
@@ -496,7 +571,11 @@
     }
 
     function start() {
-      if (rafId !== null || document.hidden || (reducedMotion.matches && !bolt && sparks.length === 0)) return;
+      if (reducedMotion.matches && !bolt && sparks.length === 0) {
+        renderCanvasFrame(getNow());
+        return;
+      }
+      if (rafId !== null || document.hidden) return;
       rafId = window.requestAnimationFrame(tick);
     }
 
@@ -509,7 +588,7 @@
 
     function setMode(nextMode) {
       const allowed = nextMode === "storm" || nextMode === "calm" ? nextMode : "rain";
-      mode = reducedMotion.matches ? "calm" : allowed;
+      mode = allowed;
       splashes = [];
       buildParticles();
       if (mode === "storm") {
@@ -522,12 +601,22 @@
     }
 
     function handlePointerMove(event) {
-      if (reducedMotion.matches || !scenePhoto) return;
+      if (reducedMotion.matches) return;
+      if (event.pointerType !== "touch") {
+        pointerX = event.clientX;
+        pointerY = event.clientY;
+        pointerActive = true;
+      }
+      if (!scenePhoto) return;
       const nx = event.clientX / Math.max(window.innerWidth, 1) - 0.5;
       const ny = event.clientY / Math.max(window.innerHeight, 1) - 0.5;
       targetPx = -nx * 20;
       targetPy = -ny * 12;
     }
+
+    window.addEventListener("pointerleave", () => {
+      pointerActive = false;
+    });
 
     window.addEventListener("resize", resize, { passive: true });
     window.addEventListener(window.PointerEvent ? "pointermove" : "mousemove", handlePointerMove, { passive: true });
@@ -537,7 +626,8 @@
     });
 
     const onReducedMotionChange = () => {
-      if (reducedMotion.matches) setMode("calm");
+      if (reducedMotion.matches) stop();
+      start();
     };
     if (typeof reducedMotion.addEventListener === "function") {
       reducedMotion.addEventListener("change", onReducedMotionChange);

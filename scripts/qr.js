@@ -449,8 +449,8 @@
         : optionsOrLabel || {};
 
     const transparent = Boolean(opts.transparent);
-    const titleText = opts.title || "BOD REAL";
-    const subtitleText = opts.subtitle || "@BodRealYT // JUST FOR FUN";
+    const titleText = opts.title || "Bod Real";
+    const subtitleText = opts.subtitle || "@BodRealYT";
     const footerText = opts.footer || "امسح الباركود لفتح الرابط";
 
     const w = 440;
@@ -462,41 +462,88 @@
 
     if (transparent) {
       ctx.clearRect(0, 0, w, h);
-      ctx.fillStyle = "rgba(7, 16, 26, 0.94)";
-      drawRoundedRect(ctx, 18, 18, w - 36, h - 36, 18);
+      ctx.fillStyle = "rgba(17, 20, 28, 0.96)";
+      drawRoundedRect(ctx, 18, 18, w - 36, h - 36, 12);
       ctx.fill();
-      ctx.lineWidth = 3;
+      ctx.lineWidth = 2;
       ctx.strokeStyle = "#f0b142";
       ctx.stroke();
     } else {
-      ctx.fillStyle = "#08131f";
+      ctx.fillStyle = "#0b0d14";
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#f0b142";
-      ctx.fillRect(0, 0, w, 6);
     }
 
+    const cardLeft = transparent ? 18 : 0;
+    const cardRight = transparent ? w - 18 : w;
+    const cardTop = transparent ? 18 : 0;
+    const cardBottom = transparent ? h - 18 : h;
+    const cardW = cardRight - cardLeft;
+
+    // Dual top accent bar (Amber + Cyan, matching og-card identity)
+    ctx.save();
+    if (transparent) {
+      drawRoundedRect(ctx, cardLeft, cardTop, cardW, cardBottom - cardTop, 12);
+      ctx.clip();
+    }
+    ctx.fillStyle = "#f0b142";
+    ctx.fillRect(cardLeft, cardTop, cardW * 0.68, 5);
+    ctx.fillStyle = "#4cc9f0";
+    ctx.fillRect(cardLeft + cardW * 0.68, cardTop, cardW * 0.32, 5);
+
+    // Brand /// speed slashes in top corner
+    for (let s = 0; s < 3; s += 1) {
+      const sx = cardRight - 36 - s * 10;
+      const sy = cardTop + 20;
+      ctx.fillStyle = s === 0 ? "#f0b142" : s === 1 ? "rgba(240, 177, 66, 0.65)" : "rgba(240, 177, 66, 0.32)";
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + 5, sy);
+      ctx.lineTo(sx - 1, sy + 18);
+      ctx.lineTo(sx - 6, sy + 18);
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    // Bottom bus-stop hazard curb stripe bar
+    const stripeY = cardBottom - 10;
+    ctx.fillStyle = "#090c12";
+    ctx.fillRect(cardLeft, stripeY, cardW, 10);
+    ctx.fillStyle = "rgba(240, 177, 66, 0.52)";
+    for (let x = cardLeft - 20; x < cardRight + 20; x += 26) {
+      ctx.beginPath();
+      ctx.moveTo(x, stripeY);
+      ctx.lineTo(x + 12, stripeY);
+      ctx.lineTo(x + 4, cardBottom);
+      ctx.lineTo(x - 8, cardBottom);
+      ctx.closePath();
+      ctx.fill();
+    }
+    ctx.restore();
+
     ctx.textAlign = "center";
-    ctx.fillStyle = "#f4f1eb";
-    ctx.font = '700 26px "Chakra Petch", sans-serif';
-    ctx.fillText(titleText, w / 2, 62);
+    ctx.fillStyle = "#eef0f5";
+    ctx.font = '700 26px "Changa", "Alexandria", sans-serif';
+    ctx.fillText(titleText, w / 2, 66);
 
-    ctx.fillStyle = "#b9cde1";
-    ctx.font = '600 14px "IBM Plex Mono", monospace';
-    ctx.fillText(subtitleText, w / 2, 90);
+    ctx.fillStyle = "#a3a9b8";
+    ctx.font = '500 14px "JetBrains Mono", monospace';
+    ctx.direction = "ltr";
+    ctx.fillText(subtitleText, w / 2, 94);
+    ctx.direction = "rtl";
 
-    const boxSize = 290;
+    const boxSize = 278;
     const bx = (w - boxSize) / 2;
-    const by = 118;
-    ctx.fillStyle = "#f4f1eb";
-    drawRoundedRect(ctx, bx - 14, by - 14, boxSize + 28, boxSize + 28, 12);
+    const by = 122;
+    ctx.fillStyle = "#eef0f5";
+    drawRoundedRect(ctx, bx - 12, by - 12, boxSize + 24, boxSize + 24, 8);
     ctx.fill();
 
     ctx.imageSmoothingEnabled = false;
     ctx.drawImage(qrCanvas, bx, by, boxSize, boxSize);
 
     ctx.fillStyle = "#f0b142";
-    ctx.font = '700 16px "IBM Plex Sans Arabic", sans-serif';
-    ctx.fillText(footerText, w / 2, 464);
+    ctx.font = '600 15px "Alexandria", sans-serif';
+    ctx.fillText(footerText, w / 2, 462);
 
     return out.toDataURL("image/png");
   }

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>404 — الصفحة غير موجودة | Bod Real</title>
+    <meta name="theme-color" content="#0b0d14" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" id="favicon-link" type="image/png" href="./assets/favicon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Alexandria:wght@400;500;600&family=Changa:wght@500;600;700&family=Handjet:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #07080d;
+        --card: rgba(17, 20, 28, 0.94);
+        --inset: #090c12;
+        --raised: #1a1e28;
+        --text: #eef0f5;
+        --muted: #a3a9b8;
+        --amber: #f0b142;
+        --amber-hover: #f5bf5b;
+        --amber-soft: rgba(240, 177, 66, 0.12);
+        --border: rgba(238, 240, 245, 0.1);
+        --border-strong: rgba(238, 240, 245, 0.18);
+        --border-amber: rgba(240, 177, 66, 0.36);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      @supports not selector(::-webkit-scrollbar) {
+        html {
+          scrollbar-width: thin;
+          scrollbar-color: rgba(240, 177, 66, 0.6) #07080d;
+        }
+      }
+      ::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+      ::-webkit-scrollbar-button {
+        display: none;
+        width: 0;
+        height: 0;
+      }
+      ::-webkit-scrollbar-track {
+        background: #07080d;
+        border-inline-start: 1px solid rgba(238, 240, 245, 0.06);
+      }
+      ::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        border: 2px solid #07080d;
+        background: linear-gradient(180deg, rgba(240, 177, 66, 0.85) 0%, rgba(217, 146, 32, 0.72) 68%, rgba(76, 201, 240, 0.75) 100%);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(180deg, #f5bf5b 0%, #f0b142 65%, #4cc9f0 100%);
+      }
+      ::-webkit-scrollbar-corner {
+        background: #07080d;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        min-height: 100dvh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+        font-family: "Alexandria", "Geeza Pro", "Segoe UI", Tahoma, system-ui, sans-serif;
+        color: var(--text);
+        background: var(--bg);
+        overflow-x: hidden;
+      }
+      .scene-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -2;
+        background-size: cover;
+        background-position: center 46%;
+        opacity: 0.42;
+      }
+      .scene-scrim {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(
+          180deg,
+          rgba(7, 8, 13, 0.58) 0%,
+          rgba(7, 8, 13, 0.44) 45%,
+          rgba(7, 8, 13, 0.96) 100%
+        );
+      }
+      .card {
+        width: min(100%, 560px);
+        border-radius: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 24px 56px rgba(4, 5, 9, 0.78);
+        overflow: hidden;
+      }
+      .card-rail {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 10px 16px;
+        background: var(--inset);
+        border-bottom: 1px solid var(--border);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+      .badge {
+        display: inline-block;
+        padding: 2px 12px;
+        border-radius: 4px;
+        border: 1px solid var(--border-amber);
+        background: var(--amber-soft);
+        color: var(--amber);
+        font-family: "Handjet", "JetBrains Mono", ui-monospace, monospace;
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.25;
+        font-variant-numeric: tabular-nums;
+        direction: ltr;
+      }
+      .card-inner {
+        display: flex;
+        align-items: flex-end;
+        gap: 20px;
+        padding: 24px 20px 20px;
+      }
+      .mascot-box {
+        width: 84px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .mascot-box img {
+        display: block;
+        width: 84px;
+        height: auto;
+        image-rendering: crisp-edges;
+        image-rendering: pixelated;
+        filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.65));
+      }
+      .copy-box {
+        flex: 1;
+        min-width: 0;
+        text-align: start;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-family: "Changa", "Alexandria", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        line-height: 1.3;
+      }
+      p {
+        margin: 0 0 20px;
+        font-size: 0.9375rem;
+        line-height: 1.65;
+        color: var(--muted);
+      }
+      .actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        padding: 0 16px;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        border: 1px solid var(--border);
+        color: var(--text);
+        background: var(--raised);
+        transition: background-color 150ms cubic-bezier(0.22, 1, 0.36, 1), border-color 150ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .btn--primary {
+        background: var(--amber);
+        border-color: var(--amber);
+        color: #0b0d14;
+        font-weight: 600;
+      }
+      .btn--primary:hover {
+        background: var(--amber-hover);
+      }
+      .btn:not(.btn--primary):hover {
+        border-color: var(--border-strong);
+      }
+      .curb-bar {
+        height: 6px;
+        background: repeating-linear-gradient(
+          -55deg,
+          rgba(240, 177, 66, 0.45) 0px,
+          rgba(240, 177, 66, 0.45) 14px,
+          rgba(17, 20, 28, 0.95) 14px,
+          rgba(17, 20, 28, 0.95) 30px
+        );
+        border-top: 1px solid var(--border);
+      }
+      @media (max-width: 520px) {
+        .card-inner {
+          flex-direction: column;
+          align-items: center;
+          text-align: center;
+        }
+        .copy-box {
+          text-align: center;
+        }
+        .actions {
+          justify-content: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="scene-backdrop" id="scene-backdrop" aria-hidden="true"></div>
+    <div class="scene-scrim" aria-hidden="true"></div>
+    <main class="card">
+      <div class="card-rail">
+        <span>محطة بود الرسمية</span>
+        <span class="badge" id="status-badge">404</span>
+      </div>
+      <div class="card-inner">
+        <div class="mascot-box" id="mascot-box">
+          <img id="lost-bod-img" src="./assets/bod-idle.png" alt="شخصية بود البكسل" width="380" height="744" />
+        </div>
+        <div class="copy-box">
+          <h1 id="page-title">شكلك ركبت الباص الغلط</h1>
+          <p id="page-desc">
+            هذه الوجهة غير موجودة في محطة بود ريل، تقدر ترجع للمحطة الرئيسية وتلاقي كل الروابط الرسمية هناك
+          </p>
+          <div class="actions">
+            <a class="btn btn--primary" id="home-link" href="./">العودة لمحطة <bdi dir="ltr">Bod Real</bdi></a>
+            <a class="btn" href="https://www.youtube.com/@BodRealYT">قناة <bdi dir="ltr">YouTube</bdi></a>
+            <a class="btn" href="https://kick.com/bodrealyt">بث <bdi dir="ltr">Kick</bdi></a>
+          </div>
+        </div>
+      </div>
+      <div class="curb-bar" aria-hidden="true"></div>
+    </main>
+    <script>
+      (function () {
+        var isFile = window.location.protocol === "file:";
+        var path = window.location.pathname || "/";
+        var isProjectSubpath = /^\/BodRealYT(\/|$)/i.test(path);
+        var base = isFile ? "./" : (isProjectSubpath ? "/BodRealYT/" : "/");
+
+        var homeLink = document.getElementById("home-link");
+        if (homeLink) homeLink.setAttribute("href", base);
+
+        var bgEl = document.getElementById("scene-backdrop");
+        if (bgEl) bgEl.style.backgroundImage = "url('" + base + "assets/bus-stop-bg.jpg')";
+
+        var bodImg = document.getElementById("lost-bod-img");
+        if (bodImg) {
+          bodImg.onerror = function () {
+            var box = document.getElementById("mascot-box");
+            if (box) box.style.display = "none";
+          };
+          bodImg.setAttribute("src", base + "assets/bod-idle.png");
+        }
+
+        var fav = document.getElementById("favicon-link");
+        if (fav) fav.setAttribute("href", base + "assets/favicon.png");
+
+        var slug = path.replace(/^\/BodRealYT/i, "").replace(/^\/+|\/+$/g, "").toLowerCase();
+        var redirects = {
+          yt: "https://www.youtube.com/@BodRealYT",
+          youtube: "https://www.youtube.com/@BodRealYT",
+          kick: "https://kick.com/bodrealyt",
+          live: "https://kick.com/bodrealyt",
+          tiktok: "https://www.tiktok.com/@BodRealYT",
+          tt: "https://www.tiktok.com/@BodRealYT",
+          ig: "https://www.instagram.com/BodRealYT/",
+          instagram: "https://www.instagram.com/BodRealYT/",
+          x: "https://x.com/BodRealYT",
+          twitter: "https://x.com/BodRealYT",
+          qr: base + "?modal=qr",
+          obs: base + "?obs=qr",
+          liveobs: base + "?obs=live",
+          scene: base + "?obs=scene",
+          secrets: base + "?modal=secrets",
+          analytics: base + "?modal=analytics",
+          stats: base + "?modal=analytics",
+          game: base + "?modal=game",
+          ticket: base + "?modal=ticket",
+          storm: base + "?weather=storm",
+        };
+
+        var target = redirects[slug];
+        if (!isFile && target) {
+          document.getElementById("status-badge").textContent = "تحويل";
+          document.getElementById("page-title").textContent = "جاري تحويلك للوجهة";
+          document.getElementById("page-desc").textContent = "تم التعرف على اختصار المحطة (" + slug + ") — يتم نقلك الآن";
+          if (homeLink) {
+            homeLink.setAttribute("href", target);
+            homeLink.textContent = "الانتقال الآن";
+          }
+          window.location.replace(target);
+        }
+      })();
+    </script>
+  </body>
+</html>
