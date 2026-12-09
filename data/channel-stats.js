@@ -2,12 +2,12 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-08T18:00:23.557Z",
+  "updatedAt": "2026-12-09T05:27:36.039Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
     "subscribers": 34,
-    "totalViews": 5028,
+    "totalViews": 5186,
     "videoCount": 7,
     "joinedDate": "Joined Mar 6, 2022",
     "source": "sync",
@@ -17,7 +17,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "اليوم الاول بوني خرشني اكثر من الاول بس قلت عليه #games #live #kick #fnaf #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-07T11:48:26+00:00",
         "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
-        "views": 998,
+        "views": 1000,
         "likes": 10,
         "ratingAvg": 5,
         "isShort": true,
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 216,
+        "views": 222,
         "likes": 7,
         "ratingAvg": 5,
         "isShort": false,
@@ -39,7 +39,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
         "publishedAt": "2026-12-06T10:33:06+00:00",
         "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
-        "views": 1140,
+        "views": 1141,
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
@@ -72,7 +72,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "تحدي الايرون !",
         "publishedAt": "2025-08-18T11:23:59+00:00",
         "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-        "views": 119,
+        "views": 120,
         "likes": 9,
         "ratingAvg": 5,
         "isShort": false,
@@ -118,14 +118,6 @@ window.BOD_CHANNEL_STATS = {
         "createdAt": "2026-12-02 17:23:16",
         "durationMs": 9386000,
         "views": 24,
-        "category": "Just Chatting"
-      },
-      {
-        "id": 141399628,
-        "title": "بث سوالف و لعب و مناقشة",
-        "createdAt": "2026-12-01 20:10:04",
-        "durationMs": 5259000,
-        "views": 28,
         "category": "Just Chatting"
       }
     ],
