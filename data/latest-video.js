@@ -1,32 +1,44 @@
-/**
- * ملف بيانات آخر فيديو على يوتيوب (يتحدث تلقائيًا عبر GitHub Actions عند النشر)
- */
 window.BOD_LATEST_VIDEO = {
-  "videoId": "xAZAP-p03uc",
-  "title": "تحدي الايرون !",
-  "publishedAt": "2025-08-18T11:23:59+00:00",
-  "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-  "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg",
-  "views": 117,
+  "videoId": "eDIHt3mfdXY",
+  "title": "كيف تنخرش من بوني - فناف",
+  "publishedAt": "2026-12-06T11:40:55+00:00",
+  "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
+  "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
+  "views": 222,
   "isShort": false,
   "recent": [
     {
-      "videoId": "xAZAP-p03uc",
-      "title": "تحدي الايرون !",
-      "publishedAt": "2025-08-18T11:23:59+00:00",
-      "url": "https://www.youtube.com/watch?v=xAZAP-p03uc",
-      "views": 117,
+      "videoId": "eDIHt3mfdXY",
+      "title": "كيف تنخرش من بوني - فناف",
+      "publishedAt": "2026-12-06T11:40:55+00:00",
+      "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
+      "views": 222,
+      "likes": 7,
+      "ratingAvg": 5,
       "isShort": false,
-      "thumbnail": "https://i.ytimg.com/vi/xAZAP-p03uc/maxresdefault.jpg"
+      "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
     },
     {
-      "videoId": "gWg83yVU-jA",
-      "title": "العاب الإندي",
-      "publishedAt": "2025-06-04T13:32:53+00:00",
-      "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-      "views": 133,
-      "isShort": false,
-      "thumbnail": "https://i.ytimg.com/vi/gWg83yVU-jA/maxresdefault.jpg"
+      "videoId": "z3gwGKSgxFY",
+      "title": "اليوم الاول بوني خرشني اكثر من الاول بس قلت عليه #games #live #kick #fnaf #fyp #fypシ #fypシ゚viral",
+      "publishedAt": "2026-12-07T11:48:26+00:00",
+      "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
+      "views": 1000,
+      "likes": 10,
+      "ratingAvg": 5,
+      "isShort": true,
+      "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
+    },
+    {
+      "videoId": "so0fvMEjNQE",
+      "title": "في اليوم الثاني من العبة علقت و ما ادري شلون فزت حياكم الرابط في البايو #fyp #fypシ #fypシ゚viral",
+      "publishedAt": "2026-12-06T10:33:06+00:00",
+      "url": "https://www.youtube.com/shorts/so0fvMEjNQE",
+      "views": 1141,
+      "likes": 12,
+      "ratingAvg": 5,
+      "isShort": true,
+      "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
     }
   ]
 };
