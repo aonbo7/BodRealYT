@@ -24,7 +24,7 @@ window.BOD_LATEST_VIDEO = {
       "publishedAt": "2026-12-07T11:48:26+00:00",
       "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
       "views": 1049,
-      "likes": 11,
+      "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
       "durationSec": 16,

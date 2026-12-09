@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-09T19:32:48.348Z",
+  "updatedAt": "2026-12-09T20:30:24.000Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -18,7 +18,7 @@ window.BOD_CHANNEL_STATS = {
         "publishedAt": "2026-12-07T11:48:26+00:00",
         "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
         "views": 1049,
-        "likes": 11,
+        "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
         "durationSec": 16,
@@ -69,8 +69,6 @@ window.BOD_CHANNEL_STATS = {
         "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
-        "durationSec": 23,
-        "durationLabel": "00:23",
         "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
       },
       {
@@ -99,9 +97,17 @@ window.BOD_CHANNEL_STATS = {
   },
   "kick": {
     "slug": "bodrealyt",
-    "followersCount": 12,
+    "followersCount": 13,
     "clipsCount": 0,
     "recentVods": [
+      {
+        "id": 142886006,
+        "title": "لعب و سوالف مع الشباب",
+        "createdAt": "2026-12-09 20:16:22",
+        "durationMs": 0,
+        "views": 0,
+        "category": "Just Chatting"
+      },
       {
         "id": 142117437,
         "title": "راجو جاي يسولف و يلعب",
