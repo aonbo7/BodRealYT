@@ -4,7 +4,7 @@ window.BOD_LATEST_VIDEO = {
   "publishedAt": "2026-12-06T11:40:55+00:00",
   "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
   "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
-  "views": 237,
+  "views": 259,
   "isShort": false,
   "recent": [
     {
@@ -12,7 +12,7 @@ window.BOD_LATEST_VIDEO = {
       "title": "كيف تنخرش من بوني - فناف",
       "publishedAt": "2026-12-06T11:40:55+00:00",
       "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-      "views": 237,
+      "views": 259,
       "likes": 8,
       "ratingAvg": 5,
       "isShort": false,
@@ -23,12 +23,10 @@ window.BOD_LATEST_VIDEO = {
       "title": "اليوم الاول بوني خرشني اكثر من الاول بس قلت عليه #games #live #kick #fnaf #fyp #fypシ #fypシ゚viral",
       "publishedAt": "2026-12-07T11:48:26+00:00",
       "url": "https://www.youtube.com/shorts/z3gwGKSgxFY",
-      "views": 1049,
+      "views": 1051,
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
-      "durationSec": 16,
-      "durationLabel": "00:16",
       "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
     },
     {
