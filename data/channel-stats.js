@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-11T05:42:05.115Z",
+  "updatedAt": "2026-12-11T23:11:49.281Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 262,
+        "views": 263,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
@@ -43,6 +43,8 @@ window.BOD_CHANNEL_STATS = {
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
+        "durationSec": 28,
+        "durationLabel": "00:28",
         "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
       },
       {
@@ -110,14 +112,6 @@ window.BOD_CHANNEL_STATS = {
         "createdAt": "2026-12-05 16:37:33",
         "durationMs": 4935000,
         "views": 28,
-        "category": "Just Chatting"
-      },
-      {
-        "id": 141941009,
-        "title": "شركة سام للنصب و الطبخ المحدودة",
-        "createdAt": "2026-12-04 18:54:51",
-        "durationMs": 5810000,
-        "views": 24,
         "category": "Just Chatting"
       }
     ],
