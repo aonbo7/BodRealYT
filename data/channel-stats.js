@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-10T09:20:54.976Z",
+  "updatedAt": "2026-12-11T05:42:05.115Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 259,
+        "views": 262,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
