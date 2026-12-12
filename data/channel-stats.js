@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-11T23:11:49.281Z",
+  "updatedAt": "2026-12-12T14:30:34.722Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 263,
+        "views": 265,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
@@ -43,8 +43,6 @@ window.BOD_CHANNEL_STATS = {
         "likes": 12,
         "ratingAvg": 5,
         "isShort": true,
-        "durationSec": 28,
-        "durationLabel": "00:28",
         "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
       },
       {
@@ -63,7 +61,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "الدجاجة الكلبة ذبحتني بس هل مورتي يقدر عليها او لا ؟ الرابط في وصف القناة #fyp #fypシ #memes #live",
         "publishedAt": "2026-12-04T21:00:44+00:00",
         "url": "https://www.youtube.com/shorts/fe84kFU0cjQ",
-        "views": 1357,
+        "views": 1358,
         "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
@@ -85,7 +83,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "العاب الإندي",
         "publishedAt": "2025-06-04T13:32:53+00:00",
         "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-        "views": 137,
+        "views": 138,
         "likes": 11,
         "ratingAvg": 5,
         "isShort": false,
