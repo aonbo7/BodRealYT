@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-12T14:30:34.722Z",
+  "updatedAt": "2026-12-13T05:53:59.721Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 265,
+        "views": 270,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
@@ -102,14 +102,6 @@ window.BOD_CHANNEL_STATS = {
         "createdAt": "2026-12-09 20:16:22",
         "durationMs": 2716000,
         "views": 36,
-        "category": "Just Chatting"
-      },
-      {
-        "id": 142117437,
-        "title": "راجو جاي يسولف و يلعب",
-        "createdAt": "2026-12-05 16:37:33",
-        "durationMs": 4935000,
-        "views": 28,
         "category": "Just Chatting"
       }
     ],
