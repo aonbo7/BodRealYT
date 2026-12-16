@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-16T16:58:47.993Z",
+  "updatedAt": "2026-12-16T23:56:03.142Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 281,
+        "views": 283,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
@@ -95,16 +95,7 @@ window.BOD_CHANNEL_STATS = {
     "slug": "bodrealyt",
     "followersCount": 14,
     "clipsCount": 0,
-    "recentVods": [
-      {
-        "id": 142886006,
-        "title": "لعب و سوالف مع الشباب",
-        "createdAt": "2026-12-09 20:16:22",
-        "durationMs": 2716000,
-        "views": 36,
-        "category": "Just Chatting"
-      }
-    ],
+    "recentVods": [],
     "source": "snapshot"
   }
 };
