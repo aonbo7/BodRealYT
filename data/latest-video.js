@@ -5,6 +5,8 @@ window.BOD_LATEST_VIDEO = {
   "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
   "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
   "views": 287,
+  "durationSec": 416,
+  "durationLabel": "06:56",
   "isShort": false,
   "recent": [
     {
@@ -16,6 +18,8 @@ window.BOD_LATEST_VIDEO = {
       "likes": 8,
       "ratingAvg": 5,
       "isShort": false,
+      "durationSec": 416,
+      "durationLabel": "06:56",
       "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
     },
     {
@@ -27,6 +31,8 @@ window.BOD_LATEST_VIDEO = {
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
+      "durationSec": 16,
+      "durationLabel": "00:16",
       "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
     },
     {
@@ -38,6 +44,8 @@ window.BOD_LATEST_VIDEO = {
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
+      "durationSec": 28,
+      "durationLabel": "00:28",
       "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
     }
   ]
