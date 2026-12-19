@@ -4,9 +4,7 @@ window.BOD_LATEST_VIDEO = {
   "publishedAt": "2026-12-06T11:40:55+00:00",
   "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
   "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg",
-  "views": 287,
-  "durationSec": 416,
-  "durationLabel": "06:56",
+  "views": 288,
   "isShort": false,
   "recent": [
     {
@@ -14,12 +12,10 @@ window.BOD_LATEST_VIDEO = {
       "title": "كيف تنخرش من بوني - فناف",
       "publishedAt": "2026-12-06T11:40:55+00:00",
       "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-      "views": 287,
+      "views": 288,
       "likes": 8,
       "ratingAvg": 5,
       "isShort": false,
-      "durationSec": 416,
-      "durationLabel": "06:56",
       "thumbnail": "https://i.ytimg.com/vi/eDIHt3mfdXY/maxresdefault.jpg"
     },
     {
@@ -31,8 +27,6 @@ window.BOD_LATEST_VIDEO = {
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
-      "durationSec": 16,
-      "durationLabel": "00:16",
       "thumbnail": "https://i.ytimg.com/vi/z3gwGKSgxFY/maxresdefault.jpg"
     },
     {
@@ -44,8 +38,6 @@ window.BOD_LATEST_VIDEO = {
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
-      "durationSec": 28,
-      "durationLabel": "00:28",
       "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
     }
   ]
