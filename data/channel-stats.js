@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-20T21:23:08.636Z",
+  "updatedAt": "2026-12-21T14:49:30.357Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -65,8 +65,6 @@ window.BOD_CHANNEL_STATS = {
         "likes": 4,
         "ratingAvg": 5,
         "isShort": true,
-        "durationSec": 23,
-        "durationLabel": "00:23",
         "thumbnail": "https://i.ytimg.com/vi/fe84kFU0cjQ/maxresdefault.jpg"
       },
       {
