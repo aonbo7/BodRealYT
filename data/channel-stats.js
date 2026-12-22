@@ -2,7 +2,7 @@
  * بيانات تحليلات القنوات الرسمية (YouTube & Kick)
  */
 window.BOD_CHANNEL_STATS = {
-  "updatedAt": "2026-12-22T16:36:34.194Z",
+  "updatedAt": "2026-12-22T22:54:26.981Z",
   "youtube": {
     "channelId": "UCBRLwqlfEMgp8jjArgL8dkw",
     "handle": "@BodRealYT",
@@ -28,7 +28,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "كيف تنخرش من بوني - فناف",
         "publishedAt": "2026-12-06T11:40:55+00:00",
         "url": "https://www.youtube.com/watch?v=eDIHt3mfdXY",
-        "views": 290,
+        "views": 294,
         "likes": 8,
         "ratingAvg": 5,
         "isShort": false,
@@ -83,7 +83,7 @@ window.BOD_CHANNEL_STATS = {
         "title": "العاب الإندي",
         "publishedAt": "2025-06-04T13:32:53+00:00",
         "url": "https://www.youtube.com/watch?v=gWg83yVU-jA",
-        "views": 138,
+        "views": 140,
         "likes": 11,
         "ratingAvg": 5,
         "isShort": false,
