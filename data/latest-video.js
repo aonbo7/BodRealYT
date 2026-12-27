@@ -38,6 +38,8 @@ window.BOD_LATEST_VIDEO = {
       "likes": 12,
       "ratingAvg": 5,
       "isShort": true,
+      "durationSec": 28,
+      "durationLabel": "00:28",
       "thumbnail": "https://i.ytimg.com/vi/so0fvMEjNQE/maxresdefault.jpg"
     }
   ]
